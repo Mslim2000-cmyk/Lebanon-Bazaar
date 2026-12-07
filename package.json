@@ -13,6 +13,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx --env-file=.env server/seed.ts",
+    "db:seed-demo": "tsx --env-file=.env server/seed-demo.ts",
     "db:studio": "drizzle-kit studio",
     "assign-admin": "tsx scripts/assign-admin-role.ts",
     "db:audit": "tsx --env-file=.env scripts/db-audit.ts",

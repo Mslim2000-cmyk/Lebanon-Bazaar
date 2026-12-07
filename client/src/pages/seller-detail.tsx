@@ -7,13 +7,16 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
-import { MapPin, Package, ArrowLeft, Phone } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { addItemToCart } from "@/hooks/use-cart";
+import { MapPin, Package, ArrowLeft } from "lucide-react";
 import type { Seller, Product, Category } from "@shared/schema";
 
 type ProductWithCategory = Product & { category: Category };
 
 export default function SellerDetail() {
   const { id } = useParams<{ id: string }>();
+  const { toast } = useToast();
 
   const { data: seller, isLoading: loadingSeller, error } = useQuery<Seller>({
     queryKey: ["/api/sellers", id],
@@ -161,7 +164,23 @@ export default function SellerDetail() {
           ) : (
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
               {products?.map((product) => (
-                <ProductCard key={product.id} product={{ ...product, seller }} />
+                <ProductCard
+                  key={product.id}
+                  product={{ ...product, seller }}
+                  onAddToCart={() => {
+                    addItemToCart({
+                      productId: product.id,
+                      sellerId: product.sellerId,
+                      name: product.name,
+                      price: product.priceUsd,
+                      image: product.images?.[0] || "",
+                    });
+                    toast({
+                      title: "Added to cart",
+                      description: `${product.name} has been added to your cart.`,
+                    });
+                  }}
+                />
               ))}
             </div>
           )}

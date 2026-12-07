@@ -1,15 +1,28 @@
+import { useMemo } from "react";
 import { MainLayout } from "@/components/layout/main-layout";
 import { CategoryCard } from "@/components/category-card";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { Layers } from "lucide-react";
-import type { Category } from "@shared/schema";
+import type { Category, Product } from "@shared/schema";
 
 export default function Categories() {
   const { data: categories, isLoading } = useQuery<Category[]>({
     queryKey: ["/api/categories"],
   });
+
+  const { data: products } = useQuery<Product[]>({
+    queryKey: ["/api/products"],
+  });
+
+  const productCountsByCategory = useMemo(() => {
+    const counts: Record<string, number> = {};
+    products?.forEach((p) => {
+      counts[p.categoryId] = (counts[p.categoryId] || 0) + 1;
+    });
+    return counts;
+  }, [products]);
 
   return (
     <MainLayout>
@@ -45,7 +58,11 @@ export default function Categories() {
         ) : (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             {categories?.map((category) => (
-              <CategoryCard key={category.id} category={category} />
+              <CategoryCard
+                key={category.id}
+                category={category}
+                productCount={productCountsByCategory[category.id]}
+              />
             ))}
           </div>
         )}

@@ -19,6 +19,7 @@ import {
   Check
 } from "lucide-react";
 import { useState } from "react";
+import { addItemToCart } from "@/hooks/use-cart";
 import type { Product, Seller, Category } from "@shared/schema";
 
 type ProductWithRelations = Product & { seller: Seller; category: Category };
@@ -34,26 +35,17 @@ export default function ProductDetail() {
   });
 
   const handleAddToCart = () => {
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-    const existingItem = cart.find((item: any) => item.productId === product?.id);
-    
-    if (existingItem) {
-      existingItem.quantity += 1;
-    } else {
-      cart.push({
-        productId: product?.id,
-        sellerId: product?.sellerId,
-        name: product?.name,
-        price: product?.priceUsd,
-        image: product?.images?.[0],
-        quantity: 1,
-      });
-    }
-    
-    localStorage.setItem("cart", JSON.stringify(cart));
+    if (!product) return;
+    addItemToCart({
+      productId: product.id,
+      sellerId: product.sellerId,
+      name: product.name,
+      price: product.priceUsd,
+      image: product.images?.[0] || "",
+    });
     toast({
       title: "Added to cart",
-      description: `${product?.name} has been added to your cart.`,
+      description: `${product.name} has been added to your cart.`,
     });
   };
 

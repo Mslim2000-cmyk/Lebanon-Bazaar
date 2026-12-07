@@ -19,9 +19,10 @@ import {
   Loader2,
   Check,
   X,
-  MapPin
+  MapPin,
+  ShieldCheck
 } from "lucide-react";
-import type { Seller, Product, Order } from "@shared/schema";
+import type { Seller, Product, Order, AdminAction } from "@shared/schema";
 
 export default function AdminDashboard() {
   const { isAuthenticated, isAdmin, isLoading: authLoading } = useAuth();
@@ -44,12 +45,18 @@ export default function AdminDashboard() {
     enabled: isAdmin,
   });
 
+  const { data: auditLog, isLoading: auditLoading } = useQuery<AdminAction[]>({
+    queryKey: ["/api/admin/audit-log"],
+    enabled: isAdmin,
+  });
+
   const updateSellerStatusMutation = useMutation({
     mutationFn: async ({ sellerId, status }: { sellerId: string; status: string }) => {
       return await apiRequest("PATCH", `/api/admin/sellers/${sellerId}/status`, { status });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/sellers"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/audit-log"] });
       toast({ title: "Seller status updated" });
     },
     onError: () => {
@@ -162,7 +169,7 @@ export default function AdminDashboard() {
                   <DollarSign className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Commission</p>
+                  <p className="text-sm text-muted-foreground">Commission (GMV ${totalRevenue.toFixed(0)})</p>
                   <p className="text-2xl font-bold">${totalCommission.toFixed(2)}</p>
                 </div>
               </div>
@@ -182,6 +189,7 @@ export default function AdminDashboard() {
             </TabsTrigger>
             <TabsTrigger value="sellers" data-testid="tab-sellers">All Sellers</TabsTrigger>
             <TabsTrigger value="orders" data-testid="tab-orders">All Orders</TabsTrigger>
+            <TabsTrigger value="audit" data-testid="tab-audit">Audit Log</TabsTrigger>
           </TabsList>
 
           <TabsContent value="pending" className="mt-6">
@@ -380,6 +388,47 @@ export default function AdminDashboard() {
                           </p>
                         </div>
                       </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="audit" className="mt-6">
+            {auditLoading ? (
+              <div className="space-y-4">
+                {Array(3).fill(0).map((_, i) => (
+                  <Card key={i}>
+                    <CardContent className="p-6">
+                      <Skeleton className="h-10 w-full" />
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            ) : !auditLog || auditLog.length === 0 ? (
+              <Card>
+                <CardContent className="py-12 text-center">
+                  <ShieldCheck className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground">No admin audit events recorded yet</p>
+                </CardContent>
+              </Card>
+            ) : (
+              <div className="space-y-3">
+                {auditLog.map((entry) => (
+                  <Card key={entry.id}>
+                    <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="flex items-center gap-3">
+                        <Badge variant="outline" className="font-mono text-xs">
+                          {entry.action}
+                        </Badge>
+                        <span className="text-sm text-muted-foreground">
+                          {entry.targetType} • <span className="font-mono text-xs">{entry.targetId.slice(0, 8)}</span>
+                        </span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">
+                        {entry.createdAt ? new Date(entry.createdAt).toLocaleString() : ""}
+                      </span>
                     </CardContent>
                   </Card>
                 ))}

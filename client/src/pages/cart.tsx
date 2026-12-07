@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { MainLayout } from "@/components/layout/main-layout";
 import { Button } from "@/components/ui/button";
@@ -6,45 +5,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
+import { useCart, type CartItem } from "@/hooks/use-cart";
 import { ShoppingBag, Trash2, Plus, Minus, ArrowRight, ArrowLeft } from "lucide-react";
 
-interface CartItem {
-  productId: string;
-  sellerId: string;
-  name: string;
-  price: string;
-  image: string;
-  quantity: number;
-}
-
 export default function Cart() {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const { items: cartItems, subtotal, updateQuantity, removeItem: removeCartItem, clearCart: clearAllCart } = useCart();
   const { toast } = useToast();
 
-  useEffect(() => {
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-    setCartItems(cart);
-  }, []);
-
-  const updateCart = (items: CartItem[]) => {
-    setCartItems(items);
-    localStorage.setItem("cart", JSON.stringify(items));
-  };
-
-  const updateQuantity = (productId: string, delta: number) => {
-    const updated = cartItems.map((item) => {
-      if (item.productId === productId) {
-        const newQty = Math.max(1, item.quantity + delta);
-        return { ...item, quantity: newQty };
-      }
-      return item;
-    });
-    updateCart(updated);
-  };
-
   const removeItem = (productId: string) => {
-    const updated = cartItems.filter((item) => item.productId !== productId);
-    updateCart(updated);
+    removeCartItem(productId);
     toast({
       title: "Item removed",
       description: "The item has been removed from your cart.",
@@ -52,17 +21,12 @@ export default function Cart() {
   };
 
   const clearCart = () => {
-    updateCart([]);
+    clearAllCart();
     toast({
       title: "Cart cleared",
       description: "All items have been removed from your cart.",
     });
   };
-
-  const subtotal = cartItems.reduce(
-    (sum, item) => sum + Number(item.price) * item.quantity,
-    0
-  );
 
   const groupedBySeller = cartItems.reduce((acc, item) => {
     if (!acc[item.sellerId]) {

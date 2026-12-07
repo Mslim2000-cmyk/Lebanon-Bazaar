@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { Search, Users } from "lucide-react";
 import { useState, useMemo } from "react";
-import type { Seller } from "@shared/schema";
+import type { Seller, Product } from "@shared/schema";
 
 export default function Sellers() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -14,6 +14,18 @@ export default function Sellers() {
   const { data: sellers, isLoading } = useQuery<Seller[]>({
     queryKey: ["/api/sellers"],
   });
+
+  const { data: products } = useQuery<Product[]>({
+    queryKey: ["/api/products"],
+  });
+
+  const productCountsBySeller = useMemo(() => {
+    const counts: Record<string, number> = {};
+    products?.forEach((p) => {
+      counts[p.sellerId] = (counts[p.sellerId] || 0) + 1;
+    });
+    return counts;
+  }, [products]);
 
   const filteredSellers = useMemo(() => {
     if (!sellers) return [];
@@ -81,7 +93,11 @@ export default function Sellers() {
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filteredSellers.map((seller) => (
-              <SellerCard key={seller.id} seller={seller} />
+              <SellerCard
+                key={seller.id}
+                seller={seller}
+                productCount={productCountsBySeller[seller.id]}
+              />
             ))}
           </div>
         )}

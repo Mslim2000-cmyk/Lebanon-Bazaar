@@ -1,7 +1,11 @@
 import express, { type Request, type Response, type NextFunction } from "express";
+import { and, isNull, notLike } from "drizzle-orm";
+import { db } from "./db";
+import { products } from "@shared/schema";
 import { registerRoutes } from "./routes";
 import { registerUploadRoutes } from "./services/file-storage";
 import { seedDatabase } from "./seed";
+import { seedDemoData } from "./seed-demo";
 
 // Augment the http.IncomingMessage type for rawBody access in JSON verify
 declare global {
@@ -46,15 +50,28 @@ app.use((req, res, next) => {
 registerUploadRoutes(app);
 
 // Seed once per container lifetime — idempotent, safe on repeated cold starts
+async function bootstrapOnStart(): Promise<void> {
+  await seedDatabase();
+  const existingProducts = await db
+    .select({ id: products.id })
+    .from(products)
+    .where(and(isNull(products.deletedAt), notLike(products.name, "test_audit_%")))
+    .limit(1);
+  if (existingProducts.length === 0) {
+    await seedDemoData();
+  }
+}
+
 let seedPromise: Promise<void> | null = null;
 app.use(async (_req, _res, next) => {
   try {
     if (!seedPromise) {
-      seedPromise = seedDatabase();
+      seedPromise = bootstrapOnStart();
     }
     await seedPromise;
     next();
   } catch (err) {
+    seedPromise = null;
     next(err);
   }
 });

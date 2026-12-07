@@ -20,9 +20,11 @@ import {
   Edit,
   Loader2,
   Store,
-  AlertCircle
+  AlertCircle,
+  Clock,
+  Wallet
 } from "lucide-react";
-import type { Product, Order } from "@shared/schema";
+import type { Product, Order, SellerBalance } from "@shared/schema";
 
 export default function SellerDashboard() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
@@ -40,7 +42,11 @@ export default function SellerDashboard() {
     queryKey: ["/api/sellers/me/orders"],
     enabled: isApproved,
   });
-  // TODO: enforce order status transitions in backend
+
+  const { data: balance } = useQuery<SellerBalance>({
+    queryKey: ["/api/sellers/me/balance"],
+    enabled: isApproved,
+  });
 
   const updateOrderStatusMutation = useMutation({
     mutationFn: async ({ orderId, status }: { orderId: string; status: string }) => {
@@ -48,6 +54,7 @@ export default function SellerDashboard() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/sellers/me/orders"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/sellers/me/balance"] });
       toast({ title: "Order status updated" });
     },
     onError: () => {
@@ -131,9 +138,8 @@ export default function SellerDashboard() {
   const totalProducts = products?.length || 0;
   const totalOrders = orders?.length || 0;
   const pendingOrders = orders?.filter(o => o.status === "pending").length || 0;
-  const totalRevenue = orders
-    ?.filter(o => o.status === "delivered")
-    .reduce((sum, o) => sum + Number(o.subtotalUsd), 0) || 0;
+  const availableBalance = Number(balance?.availableUsd ?? 0);
+  const pendingBalance = Number(balance?.pendingUsd ?? 0);
 
   const getStatusBadge = (status: string) => {
     const variants: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
@@ -194,11 +200,11 @@ export default function SellerDashboard() {
             <CardContent className="p-6">
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-full bg-amber-500/10">
-                  <AlertCircle className="h-5 w-5 text-amber-500" />
+                  <Clock className="h-5 w-5 text-amber-500" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Pending</p>
-                  <p className="text-2xl font-bold">{pendingOrders}</p>
+                  <p className="text-sm text-muted-foreground">Pending Escrow ({pendingOrders})</p>
+                  <p className="text-2xl font-bold">${pendingBalance.toFixed(2)}</p>
                 </div>
               </div>
             </CardContent>
@@ -207,11 +213,11 @@ export default function SellerDashboard() {
             <CardContent className="p-6">
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-full bg-primary/10">
-                  <DollarSign className="h-5 w-5 text-primary" />
+                  <Wallet className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Revenue</p>
-                  <p className="text-2xl font-bold">${totalRevenue.toFixed(2)}</p>
+                  <p className="text-sm text-muted-foreground">Available Earnings</p>
+                  <p className="text-2xl font-bold">${availableBalance.toFixed(2)}</p>
                 </div>
               </div>
             </CardContent>
@@ -266,17 +272,31 @@ export default function SellerDashboard() {
                             ${Number(order.totalUsd).toFixed(2)}
                           </p>
                           {order.status === "pending" && (
-                            <Button
-                              size="sm"
-                              onClick={() => updateOrderStatusMutation.mutate({ 
-                                orderId: order.id, 
-                                status: "confirmed" 
-                              })}
-                              disabled={updateOrderStatusMutation.isPending}
-                              data-testid={`button-confirm-${order.id}`}
-                            >
-                              Confirm
-                            </Button>
+                            <div className="flex gap-2">
+                              <Button
+                                size="sm"
+                                onClick={() => updateOrderStatusMutation.mutate({ 
+                                  orderId: order.id, 
+                                  status: "confirmed" 
+                                })}
+                                disabled={updateOrderStatusMutation.isPending}
+                                data-testid={`button-confirm-${order.id}`}
+                              >
+                                Confirm
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => updateOrderStatusMutation.mutate({ 
+                                  orderId: order.id, 
+                                  status: "cancelled" 
+                                })}
+                                disabled={updateOrderStatusMutation.isPending}
+                                data-testid={`button-cancel-${order.id}`}
+                              >
+                                Cancel
+                              </Button>
+                            </div>
                           )}
                           {order.status === "confirmed" && (
                             <Button

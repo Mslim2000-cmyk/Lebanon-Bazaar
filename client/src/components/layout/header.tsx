@@ -2,21 +2,26 @@ import { Link, useLocation } from "wouter";
 import { Search, Menu, ShoppingBag, User, Store, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useAuth } from "@/hooks/use-auth";
+import { useCart } from "@/hooks/use-cart";
 import { useState } from "react";
 
 export function Header() {
-  const { user, isAuthenticated, isAdmin, isLoading, logout } = useAuth();
-  const [location] = useLocation();
+  const { isAuthenticated, isAdmin, isLoading, logout } = useAuth();
+  const { itemCount } = useCart();
+  const [location, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      window.location.href = `/products?search=${encodeURIComponent(searchQuery)}`;
+      setLocation(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
+    } else {
+      setLocation("/products");
     }
   };
 
@@ -100,8 +105,16 @@ export function Header() {
           <ThemeToggle />
 
           <Link href="/cart">
-            <Button variant="ghost" size="icon" data-testid="button-cart">
+            <Button variant="ghost" size="icon" className="relative" data-testid="button-cart" aria-label="Shopping Cart">
               <ShoppingBag className="h-5 w-5" />
+              {itemCount > 0 && (
+                <Badge
+                  className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-bold"
+                  data-testid="badge-cart-count"
+                >
+                  {itemCount > 99 ? "99+" : itemCount}
+                </Badge>
+              )}
             </Button>
           </Link>
 
@@ -110,14 +123,16 @@ export function Header() {
           ) : isAuthenticated ? (
             <div className="flex items-center gap-2">
               <Link href="/seller/dashboard">
-                <Button variant="ghost" size="icon" data-testid="button-seller-dashboard">
-                  <Store className="h-5 w-5" />
+                <Button variant="ghost" size="sm" className="gap-1.5" data-testid="button-seller-dashboard">
+                  <Store className="h-4 w-4" />
+                  <span className="hidden sm:inline">Seller</span>
                 </Button>
               </Link>
               {isAdmin && (
                 <Link href="/admin">
-                  <Button variant="ghost" size="icon" data-testid="button-admin">
-                    <LayoutDashboard className="h-5 w-5" />
+                  <Button variant="ghost" size="sm" className="gap-1.5" data-testid="button-admin">
+                    <LayoutDashboard className="h-4 w-4" />
+                    <span className="hidden sm:inline">Admin</span>
                   </Button>
                 </Link>
               )}

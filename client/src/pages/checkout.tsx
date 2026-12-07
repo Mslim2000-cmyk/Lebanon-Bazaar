@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
+import { useCart, type CartItem } from "@/hooks/use-cart";
 import { MainLayout } from "@/components/layout/main-layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,15 +31,6 @@ import {
   Loader2
 } from "lucide-react";
 
-interface CartItem {
-  productId: string;
-  sellerId: string;
-  name: string;
-  price: string;
-  image: string;
-  quantity: number;
-}
-
 const checkoutSchema = z.object({
   buyerName: z.string().min(2, "Name is required"),
   buyerPhone: z.string().min(8, "Valid phone number is required"),
@@ -50,7 +42,7 @@ const checkoutSchema = z.object({
 type CheckoutFormData = z.infer<typeof checkoutSchema>;
 
 export default function Checkout() {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const { items: cartItems, clearCart } = useCart();
   const [orderComplete, setOrderComplete] = useState(false);
   const [orderNumbers, setOrderNumbers] = useState<string[]>([]);
   const { toast } = useToast();
@@ -68,12 +60,10 @@ export default function Checkout() {
   });
 
   useEffect(() => {
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-    if (cart.length === 0 && !orderComplete) {
+    if (cartItems.length === 0 && !orderComplete) {
       setLocation("/cart");
     }
-    setCartItems(cart);
-  }, [setLocation, orderComplete]);
+  }, [cartItems.length, setLocation, orderComplete]);
 
   const createOrderMutation = useMutation({
     mutationFn: async (data: CheckoutFormData) => {
@@ -120,7 +110,7 @@ export default function Checkout() {
       return orders;
     },
     onSuccess: (orders) => {
-      localStorage.removeItem("cart");
+      clearCart();
       setOrderNumbers(orders.map((o: any) => o.orderNumber));
       setOrderComplete(true);
       toast({

@@ -20,6 +20,7 @@ import BecomeSeller from "@/pages/become-seller";
 import SellerDashboard from "@/pages/seller/dashboard";
 import ProductForm from "@/pages/seller/product-form";
 import AdminDashboard from "@/pages/admin/index";
+import { AboutPage, FaqPage, ContactPage, TermsPage } from "@/pages/info";
 
 function Router() {
   return (
@@ -45,6 +46,10 @@ function Router() {
       <Route path="/admin">
         {() => <AdminRoute><AdminDashboard /></AdminRoute>}
       </Route>
+      <Route path="/about" component={AboutPage} />
+      <Route path="/faq" component={FaqPage} />
+      <Route path="/contact" component={ContactPage} />
+      <Route path="/terms" component={TermsPage} />
       <Route component={NotFound} />
     </Switch>
   );

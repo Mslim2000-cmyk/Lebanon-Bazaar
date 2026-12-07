@@ -194,7 +194,8 @@ export function registerRoutes(app: Express): void {
     if (featured === "true") {
       productList = await storage.getFeaturedProducts();
     } else if (category) {
-      productList = await storage.getProductsByCategory(category);
+      const catBySlug = await storage.getCategoryBySlug(category);
+      productList = await storage.getProductsByCategory(catBySlug ? catBySlug.id : category);
     } else {
       productList = await storage.getAvailableProducts();
     }
@@ -203,7 +204,10 @@ export function registerRoutes(app: Express): void {
       const searchLower = search.toLowerCase();
       productList = productList.filter(prod =>
         prod.name.toLowerCase().includes(searchLower) ||
-        prod.description.toLowerCase().includes(searchLower)
+        prod.description.toLowerCase().includes(searchLower) ||
+        (prod.nameAr && prod.nameAr.toLowerCase().includes(searchLower)) ||
+        (prod.descriptionAr && prod.descriptionAr.toLowerCase().includes(searchLower)) ||
+        prod.seller?.businessName.toLowerCase().includes(searchLower)
       );
     }
 

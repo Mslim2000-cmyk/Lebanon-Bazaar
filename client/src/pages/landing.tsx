@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,22 +9,31 @@ import { CategoryCard } from "@/components/category-card";
 import { SellerCard } from "@/components/seller-card";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
+import { addItemToCart } from "@/hooks/use-cart";
 import { 
   ArrowRight, 
-  Gem, 
-  Home as HomeIcon, 
-  Palette, 
   Sparkles, 
   ShieldCheck, 
   Truck, 
   HandHeart,
-  Star
+  Star,
+  Store,
+  Package
 } from "lucide-react";
 import type { Product, Seller, Category } from "@shared/schema";
 
+type ProductWithRelations = Product & { seller?: Seller; category?: Category };
+
 export default function Landing() {
-  const { data: featuredProducts, isLoading: loadingProducts } = useQuery<Product[]>({
+  const { toast } = useToast();
+
+  const { data: featuredProducts, isLoading: loadingProducts } = useQuery<ProductWithRelations[]>({
     queryKey: ["/api/products?featured=true"],
+  });
+
+  const { data: allProducts } = useQuery<ProductWithRelations[]>({
+    queryKey: ["/api/products"],
   });
 
   const { data: categories, isLoading: loadingCategories } = useQuery<Category[]>({
@@ -33,6 +43,36 @@ export default function Landing() {
   const { data: topSellers, isLoading: loadingSellers } = useQuery<Seller[]>({
     queryKey: ["/api/sellers"],
   });
+
+  const productCountsByCategory = useMemo(() => {
+    const counts: Record<string, number> = {};
+    allProducts?.forEach((p) => {
+      counts[p.categoryId] = (counts[p.categoryId] || 0) + 1;
+    });
+    return counts;
+  }, [allProducts]);
+
+  const productCountsBySeller = useMemo(() => {
+    const counts: Record<string, number> = {};
+    allProducts?.forEach((p) => {
+      counts[p.sellerId] = (counts[p.sellerId] || 0) + 1;
+    });
+    return counts;
+  }, [allProducts]);
+
+  const handleQuickAddToCart = (product: ProductWithRelations) => {
+    addItemToCart({
+      productId: product.id,
+      sellerId: product.sellerId,
+      name: product.name,
+      price: product.priceUsd,
+      image: product.images?.[0] || "",
+    });
+    toast({
+      title: "Added to cart",
+      description: `${product.name} has been added to your cart.`,
+    });
+  };
 
   return (
     <MainLayout>
@@ -66,7 +106,7 @@ export default function Landing() {
                   </Button>
                 </Link>
               </div>
-              <div className="flex items-center gap-6 pt-4 text-sm text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-6 pt-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-5 w-5 text-primary" />
                   <span>Verified Artisans</span>
@@ -75,33 +115,81 @@ export default function Landing() {
                   <Truck className="h-5 w-5 text-primary" />
                   <span>Lebanon-wide Delivery</span>
                 </div>
+                {topSellers && topSellers.length > 0 && (
+                  <div className="flex items-center gap-2">
+                    <Store className="h-5 w-5 text-primary" />
+                    <span>{topSellers.length} Active Workshops</span>
+                  </div>
+                )}
+                {allProducts && allProducts.length > 0 && (
+                  <div className="flex items-center gap-2">
+                    <Package className="h-5 w-5 text-primary" />
+                    <span>{allProducts.length} Handcrafted Pieces</span>
+                  </div>
+                )}
               </div>
             </div>
             <div className="relative">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
-                  <Card className="overflow-hidden">
-                    <div className="aspect-square bg-gradient-to-br from-primary/20 to-accent/40 flex items-center justify-center">
-                      <Gem className="h-16 w-16 text-primary/60" />
-                    </div>
-                  </Card>
-                  <Card className="overflow-hidden">
-                    <div className="aspect-[4/3] bg-gradient-to-br from-accent/40 to-secondary flex items-center justify-center">
-                      <Palette className="h-12 w-12 text-primary/60" />
-                    </div>
-                  </Card>
+                  <Link href="/products?category=jewelry">
+                    <Card className="group overflow-hidden hover-elevate cursor-pointer">
+                      <div className="relative aspect-square bg-muted">
+                        <img
+                          src="/images/products/jewelry-necklace.jpg"
+                          alt="Lebanese Handmade Jewelry"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-3">
+                          <span className="text-xs font-medium text-white">Byblos Jewelry</span>
+                        </div>
+                      </div>
+                    </Card>
+                  </Link>
+                  <Link href="/products?category=art">
+                    <Card className="group overflow-hidden hover-elevate cursor-pointer">
+                      <div className="relative aspect-[4/3] bg-muted">
+                        <img
+                          src="/images/products/art-cedars.jpg"
+                          alt="Lebanese Cedar Fine Art"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-3">
+                          <span className="text-xs font-medium text-white">Cedar Fine Art</span>
+                        </div>
+                      </div>
+                    </Card>
+                  </Link>
                 </div>
                 <div className="space-y-4 pt-8">
-                  <Card className="overflow-hidden">
-                    <div className="aspect-[4/3] bg-gradient-to-br from-secondary to-primary/20 flex items-center justify-center">
-                      <HomeIcon className="h-12 w-12 text-primary/60" />
-                    </div>
-                  </Card>
-                  <Card className="overflow-hidden">
-                    <div className="aspect-square bg-gradient-to-br from-accent/40 to-primary/20 flex items-center justify-center">
-                      <Sparkles className="h-16 w-16 text-primary/60" />
-                    </div>
-                  </Card>
+                  <Link href="/products?category=home-decor">
+                    <Card className="group overflow-hidden hover-elevate cursor-pointer">
+                      <div className="relative aspect-[4/3] bg-muted">
+                        <img
+                          src="/images/products/homedecor-lantern.jpg"
+                          alt="Handcrafted Brass Home Decor"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-3">
+                          <span className="text-xs font-medium text-white">Sidon Brasswork</span>
+                        </div>
+                      </div>
+                    </Card>
+                  </Link>
+                  <Link href="/products?category=pottery">
+                    <Card className="group overflow-hidden hover-elevate cursor-pointer">
+                      <div className="relative aspect-square bg-muted">
+                        <img
+                          src="/images/products/pottery-bowl.jpg"
+                          alt="Traditional Handmade Pottery"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-3">
+                          <span className="text-xs font-medium text-white">Rashaya Ceramics</span>
+                        </div>
+                      </div>
+                    </Card>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -126,7 +214,7 @@ export default function Landing() {
           </div>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {loadingCategories ? (
-              Array(4).fill(0).map((_, i) => (
+              Array(8).fill(0).map((_, i) => (
                 <Card key={i}>
                   <CardContent className="flex flex-col items-center justify-center p-6">
                     <Skeleton className="h-16 w-16 rounded-full mb-4" />
@@ -134,8 +222,12 @@ export default function Landing() {
                   </CardContent>
                 </Card>
               ))
-            ) : categories?.slice(0, 4).map((category) => (
-              <CategoryCard key={category.id} category={category} />
+            ) : categories?.slice(0, 8).map((category) => (
+              <CategoryCard
+                key={category.id}
+                category={category}
+                productCount={productCountsByCategory[category.id]}
+              />
             ))}
           </div>
         </div>
@@ -169,7 +261,11 @@ export default function Landing() {
                 </Card>
               ))
             ) : featuredProducts?.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={() => handleQuickAddToCart(product)}
+              />
             ))}
           </div>
         </div>
@@ -250,8 +346,12 @@ export default function Landing() {
                   </CardContent>
                 </Card>
               ))
-            ) : topSellers?.map((seller) => (
-              <SellerCard key={seller.id} seller={seller} />
+            ) : topSellers?.slice(0, 8).map((seller) => (
+              <SellerCard
+                key={seller.id}
+                seller={seller}
+                productCount={productCountsBySeller[seller.id]}
+              />
             ))}
           </div>
         </div>

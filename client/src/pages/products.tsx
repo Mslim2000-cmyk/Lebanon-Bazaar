@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useSearch, useLocation } from "wouter";
 import { MainLayout } from "@/components/layout/main-layout";
 import { ProductCard } from "@/components/product-card";
@@ -11,22 +11,31 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useQuery } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { addItemToCart } from "@/hooks/use-cart";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { Product, Category, Seller } from "@shared/schema";
 
 type ProductWithRelations = Product & { seller: Seller; category: Category };
 
 export default function Products() {
-  const searchParams = new URLSearchParams(useSearch());
+  const searchString = useSearch();
+  const searchParams = new URLSearchParams(searchString);
   const [, setLocation] = useLocation();
-  
-  const initialSearch = searchParams.get("search") || "";
-  const initialCategory = searchParams.get("category") || "all";
-  
-  const [searchQuery, setSearchQuery] = useState(initialSearch);
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const { toast } = useToast();
+
+  const urlSearch = searchParams.get("search") || "";
+  const urlCategory = searchParams.get("category") || "all";
+
+  const [searchQuery, setSearchQuery] = useState(urlSearch);
+  const [selectedCategory, setSelectedCategory] = useState(urlCategory);
   const [sortBy, setSortBy] = useState("newest");
   const [priceRange, setPriceRange] = useState({ min: "", max: "" });
+
+  useEffect(() => {
+    setSearchQuery(urlSearch);
+    setSelectedCategory(urlCategory);
+  }, [urlSearch, urlCategory]);
 
   const { data: products, isLoading: loadingProducts } = useQuery<ProductWithRelations[]>({
     queryKey: ["/api/products"],
@@ -47,6 +56,8 @@ export default function Products() {
         (p) =>
           p.name.toLowerCase().includes(query) ||
           p.description?.toLowerCase().includes(query) ||
+          p.nameAr?.toLowerCase().includes(query) ||
+          p.descriptionAr?.toLowerCase().includes(query) ||
           p.seller?.businessName.toLowerCase().includes(query)
       );
     }
@@ -248,7 +259,23 @@ export default function Products() {
             ) : (
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
                 {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onAddToCart={() => {
+                      addItemToCart({
+                        productId: product.id,
+                        sellerId: product.sellerId,
+                        name: product.name,
+                        price: product.priceUsd,
+                        image: product.images?.[0] || "",
+                      });
+                      toast({
+                        title: "Added to cart",
+                        description: `${product.name} has been added to your cart.`,
+                      });
+                    }}
+                  />
                 ))}
               </div>
             )}
