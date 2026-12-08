@@ -49,6 +49,7 @@ export interface IStorage {
 
   getOrders(opts?: { includeDeleted?: boolean }): Promise<Order[]>;
   getOrderById(id: string): Promise<(Order & { items: OrderItem[] }) | undefined>;
+  getOrderByNumber(orderNumber: string): Promise<(Order & { items: OrderItem[] }) | undefined>;
   getOrdersBySeller(sellerId: string): Promise<Order[]>;
   softDeleteOrder(id: string): Promise<Order | undefined>;
 
@@ -322,6 +323,18 @@ export class DatabaseStorage implements IStorage {
     if (!order) return undefined;
 
     const items = await db.select().from(orderItems).where(eq(orderItems.orderId, id));
+    return { ...order, items };
+  }
+
+  async getOrderByNumber(orderNumber: string): Promise<(Order & { items: OrderItem[] }) | undefined> {
+    const normalized = orderNumber.trim().toUpperCase();
+    if (!normalized) return undefined;
+
+    const [order] = await db.select().from(orders)
+      .where(and(eq(orders.orderNumber, normalized), isNull(orders.deletedAt)));
+    if (!order) return undefined;
+
+    const items = await db.select().from(orderItems).where(eq(orderItems.orderId, order.id));
     return { ...order, items };
   }
 

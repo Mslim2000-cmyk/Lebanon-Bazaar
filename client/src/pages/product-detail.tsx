@@ -16,10 +16,14 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  Check
+  Check,
+  MessageCircle,
+  Share2
 } from "lucide-react";
 import { useState } from "react";
 import { addItemToCart } from "@/hooks/use-cart";
+import { ProductCard } from "@/components/product-card";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Product, Seller, Category } from "@shared/schema";
 
 type ProductWithRelations = Product & { seller: Seller; category: Category };
@@ -34,19 +38,49 @@ export default function ProductDetail() {
     enabled: !!id,
   });
 
-  const handleAddToCart = () => {
-    if (!product) return;
+  const { data: allProducts } = useQuery<ProductWithRelations[]>({
+    queryKey: ["/api/products"],
+    enabled: !!product,
+  });
+
+  const addProductToCart = (target: {
+    id: string;
+    sellerId: string;
+    name: string;
+    priceUsd: string;
+    images?: string[] | null;
+  }) => {
     addItemToCart({
-      productId: product.id,
-      sellerId: product.sellerId,
-      name: product.name,
-      price: product.priceUsd,
-      image: product.images?.[0] || "",
+      productId: target.id,
+      sellerId: target.sellerId,
+      name: target.name,
+      price: target.priceUsd,
+      image: target.images?.[0] || "",
     });
     toast({
       title: "Added to cart",
-      description: `${product.name} has been added to your cart.`,
+      description: `${target.name} has been added to your cart.`,
     });
+  };
+
+  const handleAddToCart = () => {
+    if (!product) return;
+    addProductToCart(product);
+  };
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast({
+        title: "Link copied",
+        description: "Product link copied to clipboard.",
+      });
+    } catch {
+      toast({
+        title: "Share link ready",
+        description: window.location.href,
+      });
+    }
   };
 
   if (isLoading) {
@@ -88,6 +122,20 @@ export default function ProductDetail() {
 
   const images = product.images || [];
   const currentImage = images[selectedImageIndex] || "/placeholder-product.jpg";
+
+  const sellerWhatsAppUrl = buildWhatsAppUrl(
+    product.seller?.phone,
+    `Hello ${product.seller?.businessName || ""}, I'm interested in "${product.name}" ($${Number(product.priceUsd).toFixed(2)}) on Souq Artisan.`,
+  );
+
+  const relatedProducts = (allProducts || [])
+    .filter((p) => p.id !== product.id && p.isAvailable)
+    .sort((a, b) => {
+      const aScore = (a.categoryId === product.categoryId ? 2 : 0) + (a.sellerId === product.sellerId ? 1 : 0);
+      const bScore = (b.categoryId === product.categoryId ? 2 : 0) + (b.sellerId === product.sellerId ? 1 : 0);
+      return bScore - aScore;
+    })
+    .slice(0, 4);
 
   const sellerInitials = product.seller?.businessName
     ?.split(" ")
@@ -258,17 +306,34 @@ export default function ProductDetail() {
               </CardContent>
             </Card>
 
-            {/* Add to Cart */}
-            <div className="flex gap-3">
+            {/* Add to Cart & Direct Actions */}
+            <div className="flex flex-wrap gap-3">
               <Button
                 size="lg"
-                className="flex-1"
+                className="flex-1 min-w-[200px]"
                 disabled={!product.isAvailable}
                 onClick={handleAddToCart}
                 data-testid="button-add-to-cart"
               >
                 <ShoppingBag className="mr-2 h-5 w-5" />
                 {product.isAvailable ? "Add to Cart" : "Sold Out"}
+              </Button>
+              {sellerWhatsAppUrl && (
+                <a href={sellerWhatsAppUrl} target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" variant="outline" data-testid="button-whatsapp-artisan">
+                    <MessageCircle className="mr-2 h-5 w-5 text-primary" />
+                    Ask Artisan
+                  </Button>
+                </a>
+              )}
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={handleCopyLink}
+                aria-label="Share product link"
+                data-testid="button-share-product"
+              >
+                <Share2 className="h-5 w-5" />
               </Button>
             </div>
 
@@ -289,6 +354,31 @@ export default function ProductDetail() {
             </div>
           </div>
         </div>
+
+        {relatedProducts.length > 0 && (
+          <section className="mt-16 border-t pt-12">
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <h2 className="font-serif text-2xl font-bold">More Handcrafted Pieces</h2>
+                <p className="text-sm text-muted-foreground">
+                  Curated items from related workshops and categories
+                </p>
+              </div>
+              <Link href="/products">
+                <Button variant="ghost" size="sm">View All</Button>
+              </Link>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {relatedProducts.map((rel) => (
+                <ProductCard
+                  key={rel.id}
+                  product={rel}
+                  onAddToCart={() => addProductToCart(rel)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </MainLayout>
   );

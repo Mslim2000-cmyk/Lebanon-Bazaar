@@ -36,6 +36,11 @@ export function Footer() {
                   Our Artisans
                 </span>
               </Link>
+              <Link href="/track-order">
+                <span className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-track-order">
+                  Track Order
+                </span>
+              </Link>
               <Link href="/become-seller">
                 <span className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-become-seller">
                   Become a Seller

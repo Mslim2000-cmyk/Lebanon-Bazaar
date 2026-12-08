@@ -166,11 +166,21 @@ export default function Checkout() {
               </div>
             </CardContent>
           </Card>
-          <Link href="/products">
-            <Button data-testid="button-continue-shopping">
-              Continue Shopping
-            </Button>
-          </Link>
+          <div className="flex flex-wrap justify-center gap-3">
+            {orderNumbers[0] && (
+              <Link href={`/track-order/${encodeURIComponent(orderNumbers[0])}`}>
+                <Button data-testid="button-track-placed-order">
+                  <Truck className="mr-2 h-4 w-4" />
+                  Track Order Status
+                </Button>
+              </Link>
+            )}
+            <Link href="/products">
+              <Button variant="outline" data-testid="button-continue-shopping">
+                Continue Shopping
+              </Button>
+            </Link>
+          </div>
         </div>
       </MainLayout>
     );

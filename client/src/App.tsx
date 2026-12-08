@@ -21,6 +21,7 @@ import SellerDashboard from "@/pages/seller/dashboard";
 import ProductForm from "@/pages/seller/product-form";
 import AdminDashboard from "@/pages/admin/index";
 import { AboutPage, FaqPage, ContactPage, TermsPage } from "@/pages/info";
+import TrackOrder from "@/pages/track-order";
 
 function Router() {
   return (
@@ -35,6 +36,8 @@ function Router() {
       <Route path="/sellers/:id" component={SellerDetail} />
       <Route path="/cart" component={Cart} />
       <Route path="/checkout" component={Checkout} />
+      <Route path="/track-order" component={TrackOrder} />
+      <Route path="/track-order/:orderNumber" component={TrackOrder} />
       <Route path="/become-seller" component={BecomeSeller} />
       <Route path="/seller/dashboard" component={SellerDashboard} />
       <Route path="/seller/products/new">

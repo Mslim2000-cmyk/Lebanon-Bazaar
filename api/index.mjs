@@ -500,6 +500,14 @@ var DatabaseStorage = class {
     const items = await db.select().from(orderItems).where(eq(orderItems.orderId, id));
     return { ...order, items };
   }
+  async getOrderByNumber(orderNumber) {
+    const normalized = orderNumber.trim().toUpperCase();
+    if (!normalized) return void 0;
+    const [order] = await db.select().from(orders).where(and(eq(orders.orderNumber, normalized), isNull(orders.deletedAt)));
+    if (!order) return void 0;
+    const items = await db.select().from(orderItems).where(eq(orderItems.orderId, order.id));
+    return { ...order, items };
+  }
   async getOrdersBySeller(sellerId) {
     return await db.select().from(orders).where(and(eq(orders.sellerId, sellerId), isNull(orders.deletedAt))).orderBy(desc(orders.createdAt));
   }
@@ -1143,6 +1151,48 @@ function registerRoutes(app2) {
       return res.status(404).json({ error: "Product not found" });
     }
     res.json({ message: "Product deleted" });
+  }));
+  app2.get("/api/orders/track/:orderNumber", asyncHandler(async (req, res) => {
+    const orderNumber = p(req.params.orderNumber).trim().toUpperCase();
+    if (!orderNumber || orderNumber.length < 4) {
+      return res.status(400).json({ error: "Please provide a valid order reference number" });
+    }
+    const order = await storage.getOrderByNumber(orderNumber);
+    if (!order) {
+      return res.status(404).json({ error: `No order found with reference "${orderNumber}"` });
+    }
+    const seller = await storage.getSellerById(order.sellerId);
+    const nameParts = order.buyerName.trim().split(/\s+/);
+    const maskedBuyer = nameParts.length > 1 ? `${nameParts[0]} ${nameParts[nameParts.length - 1][0]}.` : nameParts[0];
+    const addressParts = order.deliveryAddress.split(",").map((s) => s.trim()).filter(Boolean);
+    const deliveryRegion = addressParts.length > 0 ? addressParts[addressParts.length - 1] : "Lebanon";
+    res.json({
+      orderNumber: order.orderNumber,
+      status: order.status,
+      paymentMethod: order.paymentMethod,
+      paymentStatus: order.paymentStatus,
+      subtotalUsd: order.subtotalUsd,
+      totalUsd: order.totalUsd,
+      createdAt: order.createdAt,
+      updatedAt: order.updatedAt,
+      buyerDisplayName: maskedBuyer,
+      deliveryRegion,
+      items: order.items.map((item) => ({
+        id: item.id,
+        productId: item.productId,
+        productName: item.productName,
+        quantity: item.quantity,
+        priceUsd: item.priceUsd
+      })),
+      seller: seller ? {
+        id: seller.id,
+        businessName: seller.businessName,
+        businessNameAr: seller.businessNameAr,
+        location: seller.location,
+        phone: seller.phone,
+        profileImage: seller.profileImage
+      } : null
+    });
   }));
   app2.post("/api/orders", optionalJWT, asyncHandler(async (req, res) => {
     const data = createOrderSchema.parse(req.body);

@@ -289,6 +289,63 @@ export function registerRoutes(app: Express): void {
 
   // ========== ORDERS ==========
 
+  // Public privacy-safe order status tracker by orderNumber (e.g. SA-DEMO-1001)
+  app.get("/api/orders/track/:orderNumber", asyncHandler(async (req, res) => {
+    const orderNumber = p(req.params.orderNumber).trim().toUpperCase();
+    if (!orderNumber || orderNumber.length < 4) {
+      return res.status(400).json({ error: "Please provide a valid order reference number" });
+    }
+
+    const order = await storage.getOrderByNumber(orderNumber);
+    if (!order) {
+      return res.status(404).json({ error: `No order found with reference "${orderNumber}"` });
+    }
+
+    const seller = await storage.getSellerById(order.sellerId);
+    const nameParts = order.buyerName.trim().split(/\s+/);
+    const maskedBuyer =
+      nameParts.length > 1
+        ? `${nameParts[0]} ${nameParts[nameParts.length - 1][0]}.`
+        : nameParts[0];
+
+    const addressParts = order.deliveryAddress
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const deliveryRegion =
+      addressParts.length > 0 ? addressParts[addressParts.length - 1] : "Lebanon";
+
+    res.json({
+      orderNumber: order.orderNumber,
+      status: order.status,
+      paymentMethod: order.paymentMethod,
+      paymentStatus: order.paymentStatus,
+      subtotalUsd: order.subtotalUsd,
+      totalUsd: order.totalUsd,
+      createdAt: order.createdAt,
+      updatedAt: order.updatedAt,
+      buyerDisplayName: maskedBuyer,
+      deliveryRegion,
+      items: order.items.map((item) => ({
+        id: item.id,
+        productId: item.productId,
+        productName: item.productName,
+        quantity: item.quantity,
+        priceUsd: item.priceUsd,
+      })),
+      seller: seller
+        ? {
+            id: seller.id,
+            businessName: seller.businessName,
+            businessNameAr: seller.businessNameAr,
+            location: seller.location,
+            phone: seller.phone,
+            profileImage: seller.profileImage,
+          }
+        : null,
+    });
+  }));
+
   // Guest checkout allowed: optionalJWT attaches req.user if token present, but does not reject
   app.post("/api/orders", optionalJWT, asyncHandler(async (req, res) => {
     const data = createOrderSchema.parse(req.body);

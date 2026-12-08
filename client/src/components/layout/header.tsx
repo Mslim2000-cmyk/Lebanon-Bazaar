@@ -30,6 +30,7 @@ export function Header() {
     { href: "/products", label: "Browse" },
     { href: "/categories", label: "Categories" },
     { href: "/sellers", label: "Artisans" },
+    { href: "/track-order", label: "Track Order" },
   ];
 
   return (
