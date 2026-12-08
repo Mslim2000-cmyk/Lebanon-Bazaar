@@ -19,7 +19,7 @@ declare module "http" {
   }
 }
 
-if (!process.env.JWT_SECRET) {
+if (!process.env.JWT_SECRET && !process.env.VERCEL) {
   throw new Error("JWT_SECRET environment variable is required");
 }
 
@@ -46,11 +46,39 @@ app.use((req, res, next) => {
   next();
 });
 
+// Health check endpoint (before DB bootstrap so env/DB status is always diagnosable)
+app.get("/api/health", async (_req, res) => {
+  const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
+  const hasJwtSecret = Boolean(process.env.JWT_SECRET);
+  if (!hasDatabaseUrl || !hasJwtSecret) {
+    return res.status(500).json({
+      ok: false,
+      hasDatabaseUrl,
+      hasJwtSecret,
+      error: "Missing required environment variables",
+    });
+  }
+  try {
+    await db.select({ id: users.id }).from(users).limit(1);
+    return res.json({ ok: true, hasDatabaseUrl, hasJwtSecret });
+  } catch (err: any) {
+    return res.status(500).json({
+      ok: false,
+      hasDatabaseUrl,
+      hasJwtSecret,
+      error: err?.message || "Database connection failed",
+    });
+  }
+});
+
 // File upload/serve routes (local filesystem in dev, Vercel Blob in production)
 registerUploadRoutes(app);
 
 // Seed once per container lifetime — idempotent, safe on repeated cold starts
 async function bootstrapOnStart(): Promise<void> {
+  if (!process.env.DATABASE_URL || !process.env.JWT_SECRET) {
+    throw new Error("Missing DATABASE_URL or JWT_SECRET environment variable");
+  }
   await seedDatabase();
   const [hasExpandedSeed] = await db
     .select({ id: users.id })

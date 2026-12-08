@@ -8,9 +8,13 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const IS_PRODUCTION = process.env.NODE_ENV === "production";
 
 // Only create local uploads directory in development — Vercel filesystem is read-only
-if (!IS_PRODUCTION) {
-  if (!fs.existsSync(UPLOADS_DIR)) {
-    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+if (!IS_PRODUCTION && !process.env.VERCEL) {
+  try {
+    if (!fs.existsSync(UPLOADS_DIR)) {
+      fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+    }
+  } catch (err) {
+    console.warn("Skipping uploads directory creation:", err);
   }
 }
 

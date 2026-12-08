@@ -65,7 +65,7 @@ async function main() {
   try {
     // ── 1. Register buyer ──────────────────────────────────────────────────
     console.log("1. Register test buyer");
-    const bcrypt = await import("bcrypt");
+    const bcrypt = await import("bcryptjs");
     const hash = await bcrypt.hash("TestPass123!", 10);
 
     const [user] = await q<{ id: string }>(

@@ -1,4 +1,4 @@
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import { and, eq, inArray, like } from "drizzle-orm";
 import { db } from "./db";
 import { seedDatabase } from "./seed";
