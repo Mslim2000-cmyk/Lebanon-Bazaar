@@ -4,7 +4,13 @@ import * as schema from "@shared/schema";
 
 const { Pool } = pg;
 
-if (!process.env.DATABASE_URL && !process.env.VERCEL) {
+export function getDatabaseUrl(): string | undefined {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL;
+}
+
+const databaseUrl = getDatabaseUrl();
+
+if (!databaseUrl && !process.env.VERCEL) {
   throw new Error(
     "DATABASE_URL must be set. Did you forget to provision a database?",
   );
@@ -12,6 +18,6 @@ if (!process.env.DATABASE_URL && !process.env.VERCEL) {
 
 export const pool = new Pool({
   connectionString:
-    process.env.DATABASE_URL || "postgresql://missing:missing@127.0.0.1:5432/missing",
+    databaseUrl || "postgresql://missing:missing@127.0.0.1:5432/missing",
 });
 export const db = drizzle(pool, { schema });

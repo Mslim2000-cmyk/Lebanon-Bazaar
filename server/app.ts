@@ -1,6 +1,9 @@
 import express, { type Request, type Response, type NextFunction } from "express";
-import { and, eq, isNull } from "drizzle-orm";
-import { db } from "./db";
+import fs from "fs";
+import path from "path";
+import { and, eq, isNull, sql } from "drizzle-orm";
+import { migrate } from "drizzle-orm/node-postgres/migrator";
+import { db, getDatabaseUrl } from "./db";
 import { users, sellers } from "@shared/schema";
 import { registerRoutes } from "./routes";
 import { registerUploadRoutes } from "./services/file-storage";
@@ -48,7 +51,7 @@ app.use((req, res, next) => {
 
 // Health check endpoint (before DB bootstrap so env/DB status is always diagnosable)
 app.get("/api/health", async (_req, res) => {
-  const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
+  const hasDatabaseUrl = Boolean(getDatabaseUrl());
   const hasJwtSecret = Boolean(process.env.JWT_SECRET);
   if (!hasDatabaseUrl || !hasJwtSecret) {
     return res.status(500).json({
@@ -59,8 +62,16 @@ app.get("/api/health", async (_req, res) => {
     });
   }
   try {
-    await db.select({ id: users.id }).from(users).limit(1);
-    return res.json({ ok: true, hasDatabaseUrl, hasJwtSecret });
+    const probe = await db.execute(
+      sql`SELECT 1 AS alive, to_regclass('public.users') IS NOT NULL AS schema_ready`,
+    );
+    const row = probe.rows[0] as { schema_ready?: boolean } | undefined;
+    return res.json({
+      ok: true,
+      hasDatabaseUrl,
+      hasJwtSecret,
+      schemaReady: Boolean(row?.schema_ready),
+    });
   } catch (err: any) {
     return res.status(500).json({
       ok: false,
@@ -74,11 +85,34 @@ app.get("/api/health", async (_req, res) => {
 // File upload/serve routes (local filesystem in dev, Vercel Blob in production)
 registerUploadRoutes(app);
 
+async function ensureSchemaMigrated(): Promise<void> {
+  const migrationsFolder = path.resolve(process.cwd(), "migrations");
+  if (!fs.existsSync(migrationsFolder)) {
+    return;
+  }
+
+  const check = await db.execute(sql`
+    SELECT
+      to_regclass('public.users') AS users_table,
+      to_regclass('drizzle.__drizzle_migrations') AS migrations_table
+  `);
+  const row = check.rows[0] as
+    | { users_table?: string | null; migrations_table?: string | null }
+    | undefined;
+
+  // Run SQL migrations automatically on fresh databases or Drizzle-tracked schemas;
+  // skip if tables were provisioned outside Drizzle migrations (e.g. db:push).
+  if (!row?.users_table || row?.migrations_table) {
+    await migrate(db, { migrationsFolder });
+  }
+}
+
 // Seed once per container lifetime — idempotent, safe on repeated cold starts
 async function bootstrapOnStart(): Promise<void> {
-  if (!process.env.DATABASE_URL || !process.env.JWT_SECRET) {
+  if (!getDatabaseUrl() || !process.env.JWT_SECRET) {
     throw new Error("Missing DATABASE_URL or JWT_SECRET environment variable");
   }
+  await ensureSchemaMigrated();
   await seedDatabase();
   const [hasExpandedSeed] = await db
     .select({ id: users.id })

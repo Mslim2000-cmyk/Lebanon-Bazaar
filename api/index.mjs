@@ -10,7 +10,10 @@ import "dotenv/config";
 
 // server/app.ts
 import express from "express";
-import { and as and5, eq as eq6, isNull as isNull4 } from "drizzle-orm";
+import fs2 from "fs";
+import path2 from "path";
+import { and as and5, eq as eq6, isNull as isNull4, sql as sql5 } from "drizzle-orm";
+import { migrate } from "drizzle-orm/node-postgres/migrator";
 
 // server/db.ts
 import { drizzle } from "drizzle-orm/node-postgres";
@@ -303,13 +306,17 @@ var sellerApplicationSchema = z.object({
 
 // server/db.ts
 var { Pool } = pg;
-if (!process.env.DATABASE_URL && !process.env.VERCEL) {
+function getDatabaseUrl() {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL;
+}
+var databaseUrl = getDatabaseUrl();
+if (!databaseUrl && !process.env.VERCEL) {
   throw new Error(
     "DATABASE_URL must be set. Did you forget to provision a database?"
   );
 }
 var pool = new Pool({
-  connectionString: process.env.DATABASE_URL || "postgresql://missing:missing@127.0.0.1:5432/missing"
+  connectionString: databaseUrl || "postgresql://missing:missing@127.0.0.1:5432/missing"
 });
 var db = drizzle(pool, { schema: schema_exports });
 
@@ -2415,7 +2422,7 @@ app.use((req, res, next) => {
   next();
 });
 app.get("/api/health", async (_req, res) => {
-  const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
+  const hasDatabaseUrl = Boolean(getDatabaseUrl());
   const hasJwtSecret = Boolean(process.env.JWT_SECRET);
   if (!hasDatabaseUrl || !hasJwtSecret) {
     return res.status(500).json({
@@ -2426,8 +2433,16 @@ app.get("/api/health", async (_req, res) => {
     });
   }
   try {
-    await db.select({ id: users.id }).from(users).limit(1);
-    return res.json({ ok: true, hasDatabaseUrl, hasJwtSecret });
+    const probe = await db.execute(
+      sql5`SELECT 1 AS alive, to_regclass('public.users') IS NOT NULL AS schema_ready`
+    );
+    const row = probe.rows[0];
+    return res.json({
+      ok: true,
+      hasDatabaseUrl,
+      hasJwtSecret,
+      schemaReady: Boolean(row?.schema_ready)
+    });
   } catch (err) {
     return res.status(500).json({
       ok: false,
@@ -2438,10 +2453,26 @@ app.get("/api/health", async (_req, res) => {
   }
 });
 registerUploadRoutes(app);
+async function ensureSchemaMigrated() {
+  const migrationsFolder = path2.resolve(process.cwd(), "migrations");
+  if (!fs2.existsSync(migrationsFolder)) {
+    return;
+  }
+  const check = await db.execute(sql5`
+    SELECT
+      to_regclass('public.users') AS users_table,
+      to_regclass('drizzle.__drizzle_migrations') AS migrations_table
+  `);
+  const row = check.rows[0];
+  if (!row?.users_table || row?.migrations_table) {
+    await migrate(db, { migrationsFolder });
+  }
+}
 async function bootstrapOnStart() {
-  if (!process.env.DATABASE_URL || !process.env.JWT_SECRET) {
+  if (!getDatabaseUrl() || !process.env.JWT_SECRET) {
     throw new Error("Missing DATABASE_URL or JWT_SECRET environment variable");
   }
+  await ensureSchemaMigrated();
   await seedDatabase();
   const [hasExpandedSeed] = await db.select({ id: users.id }).from(users).where(eq6(users.email, "baalbek.calligraphy@souqartisan.lb")).limit(1);
   if (!hasExpandedSeed) {
