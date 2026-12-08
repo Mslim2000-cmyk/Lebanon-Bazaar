@@ -20,7 +20,7 @@ export function SellerCard({ seller, productCount }: SellerCardProps) {
 
   return (
     <Link href={`/sellers/${seller.id}`}>
-      <Card className="group hover-elevate" data-testid={`card-seller-${seller.id}`}>
+      <Card className="group h-full border-border/80 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md hover-elevate" data-testid={`card-seller-${seller.id}`}>
         <CardContent className="p-6">
           <div className="flex items-start gap-4">
             <Avatar className="h-16 w-16 border-2 border-primary/20">

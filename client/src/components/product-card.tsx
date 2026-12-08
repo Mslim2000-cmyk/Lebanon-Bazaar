@@ -14,7 +14,7 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   const mainImage = product.images?.[0] || "/placeholder-product.jpg";
 
   return (
-    <Card className="group overflow-visible hover-elevate" data-testid={`card-product-${product.id}`}>
+    <Card className="group h-full overflow-visible border-border/80 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md hover-elevate" data-testid={`card-product-${product.id}`}>
       <Link href={`/products/${product.id}`}>
         <div className="relative aspect-square overflow-hidden rounded-t-md">
           <img

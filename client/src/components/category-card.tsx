@@ -35,7 +35,7 @@ export function CategoryCard({ category, productCount }: CategoryCardProps) {
 
   return (
     <Link href={`/products?category=${category.slug}`}>
-      <Card className="group h-full hover-elevate" data-testid={`card-category-${category.id}`}>
+      <Card className="group h-full border-border/80 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md hover-elevate" data-testid={`card-category-${category.id}`}>
         <CardContent className="flex flex-col items-center justify-center p-6 text-center">
           <div className="mb-4 rounded-full bg-primary/10 p-4 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
             {icon}
