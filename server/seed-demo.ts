@@ -12,7 +12,6 @@ import {
   products,
   orders,
   orderItems,
-  adminActions,
 } from "@shared/schema";
 
 interface DemoSellerSpec {
@@ -50,7 +49,7 @@ const DEMO_SELLERS: DemoSellerSpec[] = [
     lastName: "Khoury",
     businessName: "Byblos Silver & Gold",
     businessNameAr: "المجوهرات الجبيلية",
-    bio: "Third-generation goldsmiths crafting sterling silver filigree, hammered cuffs, and Mediterranean stone heirloom jewelry in the historic souk of Jbeil.",
+    bio: "Third-generation goldsmiths crafting 925 sterling silver filigree, hammered cuffs, and Mediterranean gemstone heirloom jewelry in the historic souk of Jbeil.",
     phone: "+961 9 540 218",
     location: "Byblos (Jbeil), Mount Lebanon",
     deliveryAreas: ["Beirut", "Jbeil", "Batroun", "Jounieh", "Mount Lebanon"],
@@ -64,7 +63,7 @@ const DEMO_SELLERS: DemoSellerSpec[] = [
     lastName: "Haddad",
     businessName: "Rashaya Heritage Pottery",
     businessNameAr: "فخار راشيا التراثي",
-    bio: "Hand-thrown stoneware bowls, amphorae, and traditional glazed ceramics fired in small batches in the Bekaa highlands.",
+    bio: "Hand-thrown stoneware bowls, terracotta amphorae, and traditional mineral-glazed ceramics fired in small batches in the Bekaa highlands.",
     phone: "+961 8 590 412",
     location: "Rashaya, Bekaa",
     deliveryAreas: ["Beirut", "Zahle", "Rashaya", "Chouf", "Saida"],
@@ -78,7 +77,7 @@ const DEMO_SELLERS: DemoSellerSpec[] = [
     lastName: "Joumaa",
     businessName: "Chouf Silk & Loom",
     businessNameAr: "حرير الشوف والنول",
-    bio: "Traditional wooden-loom weaving, hand-embroidered table linens, and natural-dyed organic cotton textiles from Deir el Qamar.",
+    bio: "Traditional wooden-loom weaving, hand-embroidered table runners, and natural-dyed kilim cushions crafted in Deir el Qamar.",
     phone: "+961 5 501 874",
     location: "Deir el Qamar, Chouf",
     deliveryAreas: ["Beirut", "Chouf", "Aley", "Mount Lebanon", "Saida"],
@@ -92,7 +91,7 @@ const DEMO_SELLERS: DemoSellerSpec[] = [
     lastName: "Bizri",
     businessName: "Sidon Brass & Inlay",
     businessNameAr: "نحاس وصدف صيدا",
-    bio: "Master artisans preserving Levantine pierced brass lanterns, hand-hammered copper coffee pots, and geometric wood marquetry.",
+    bio: "Master artisans preserving Levantine pierced brass lanterns, tin-lined hammered copper cezves, and geometric walnut marquetry.",
     phone: "+961 7 723 190",
     location: "Old Souk, Saida",
     deliveryAreas: ["Saida", "Beirut", "Tyre", "Nabatieh", "Mount Lebanon"],
@@ -106,7 +105,7 @@ const DEMO_SELLERS: DemoSellerSpec[] = [
     lastName: "Nassar",
     businessName: "Mar Mikhael Atelier",
     businessNameAr: "مرسم مار مخايل",
-    bio: "Original oil paintings, archival prints, and heritage architectural studies celebrating Lebanon's cedar forests and coastal skylines.",
+    bio: "Museum-grade archival canvas editions, original oil paintings, and heritage coastal studies celebrating Lebanon's cedars and Beirut skylines.",
     phone: "+961 1 562 930",
     location: "Mar Mikhael, Beirut",
     deliveryAreas: ["Beirut", "Jounieh", "Jbeil", "Batroun", "Tripoli"],
@@ -120,12 +119,12 @@ const DEMO_SELLERS: DemoSellerSpec[] = [
     lastName: "Sabbagh",
     businessName: "Tripoli Saddle & Olive",
     businessNameAr: "جلديات وخشب طرابلس",
-    bio: "Full-grain vegetable-tanned leather satchels, hand-bound journals, and carved northern Lebanese olive wood tableware.",
+    bio: "Sustainably pruned northern Lebanese olive wood serving boards, carved mortars, and vegetable-tanned leather goods from El Mina.",
     phone: "+961 6 614 385",
     location: "El Mina, Tripoli",
     deliveryAreas: ["Tripoli", "Batroun", "Jbeil", "Beirut", "Koura"],
-    profileImage: "/images/artisans/workshop-leather.jpg",
-    coverImage: "/images/products/leather-satchel.jpg",
+    profileImage: "/images/artisans/workshop-wood.jpg",
+    coverImage: "/images/products/woodwork-olive.jpg",
     status: "approved",
   },
   {
@@ -143,6 +142,48 @@ const DEMO_SELLERS: DemoSellerSpec[] = [
     status: "approved",
   },
   {
+    email: "baalbek.calligraphy@souqartisan.lb",
+    firstName: "Ziad",
+    lastName: "Al-Moussawi",
+    businessName: "Baalbek Calligraphy & Mosaic",
+    businessNameAr: "خط وفسيفساء بعلبك",
+    bio: "Classical Thuluth Arabic calligraphy panels gilded with gold ink alongside hand-set Levantine stone mosaic wall art.",
+    phone: "+961 8 371 204",
+    location: "Baalbek, Bekaa",
+    deliveryAreas: ["Baalbek", "Zahle", "Beirut", "Mount Lebanon"],
+    profileImage: "/images/products/art-calligraphy.jpg",
+    coverImage: "/images/products/art-mosaic.jpg",
+    status: "approved",
+  },
+  {
+    email: "zahle.ceramics@souqartisan.lb",
+    firstName: "Rana",
+    lastName: "Maalouf",
+    businessName: "Zahle Stoneware Studio",
+    businessNameAr: "استوديو زحلة للخزف",
+    bio: "Modern artisan ceramic tableware, reactive-glaze espresso mugs, and wheel-thrown serving bowls fired to 1,240°C for daily durability.",
+    phone: "+961 8 805 631",
+    location: "Zahle, Bekaa",
+    deliveryAreas: ["Zahle", "Chtaura", "Beirut", "Baabda", "Jounieh"],
+    profileImage: "/images/products/pottery-mug.jpg",
+    coverImage: "/images/products/pottery-pitcher.jpg",
+    status: "approved",
+  },
+  {
+    email: "hamra.leather@souqartisan.lb",
+    firstName: "Samer",
+    lastName: "Darwish",
+    businessName: "Hamra Heritage Leather",
+    businessNameAr: "جلديات الحمرا التراثية",
+    bio: "100% full-grain cowhide messenger satchels, structured everyday totes, bifold wallets, and hand-stitched travel journals.",
+    phone: "+961 1 348 912",
+    location: "Hamra, Beirut",
+    deliveryAreas: ["Beirut", "Metn", "Baabda", "Jounieh", "Saida"],
+    profileImage: "/images/artisans/workshop-leather.jpg",
+    coverImage: "/images/products/leather-tote.jpg",
+    status: "approved",
+  },
+  {
     email: "batroun.botanicals@souqartisan.lb",
     firstName: "Yara",
     lastName: "Salameh",
@@ -156,19 +197,33 @@ const DEMO_SELLERS: DemoSellerSpec[] = [
     coverImage: "/images/products/woodwork-olive.jpg",
     status: "pending",
   },
+  {
+    email: "tyre.crafts@souqartisan.lb",
+    firstName: "Salma",
+    lastName: "Fakih",
+    businessName: "Tyre Harbor Loom",
+    businessNameAr: "نول مرفأ صور",
+    bio: "Coastal organic cotton throws, hand-dyed shawls, and artisanal home textiles woven in Tyre's historic quarter.",
+    phone: "+961 7 740 882",
+    location: "Tyre (Sour), South Lebanon",
+    deliveryAreas: ["Tyre", "Saida", "Beirut"],
+    profileImage: "/images/artisans/workshop-weaving.jpg",
+    coverImage: "/images/products/textiles-scarf.jpg",
+    status: "pending",
+  },
 ];
 
 const DEMO_PRODUCTS: DemoProductSpec[] = [
-  // Jewelry (3)
+  // Jewelry (4)
   {
     sellerEmail: "byblos.jewelry@souqartisan.lb",
     categorySlug: "jewelry",
-    name: "Byblos Gold-Plated Cabochon Drop Earrings",
-    nameAr: "أقراط جبيل مطلية بالذهب مع أحجار كريمة",
+    name: "Byblos 18K Gold-Plated Moonstone Drop Earrings",
+    nameAr: "أقراط جبيل مطلية بالذهب عيار ١٨ بحجر القمر",
     description:
-      "Hand-forged 18k gold-plated sterling silver drop earrings featuring twisted rope bezels and natural moonstone cabochons, crafted in our Jbeil studio.",
+      "Hand-forged 925 sterling silver plated in 18k gold with twisted rope bezels and natural oval moonstone cabochons.\n• Dimensions: 3.4 cm drop × 1.2 cm width\n• Materials: 925 Sterling Silver, 18K Gold Vermeil, Natural Moonstone\n• Closure: Hypoallergenic French hook",
     descriptionAr:
-      "أقراط مصنوعة يدوياً من الفضة المطلية بالذهب عيار ١٨ مع أحجار طبيعية في مشغلنا في جبيل.",
+      "أقراط مصنوعة يدوياً من الفضة الإسترلينية ٩٢٥ المطلية بالذهب عيار ١٨ مع أحجار قمر طبيعية في مشغلنا في جبيل.",
     priceUsd: "78.00",
     images: ["/images/products/jewelry-necklace.jpg", "/images/products/jewelry-earrings.jpg"],
     isFeatured: true,
@@ -176,10 +231,10 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "byblos.jewelry@souqartisan.lb",
     categorySlug: "jewelry",
-    name: "Hammered Silver & Turquoise Bezel Ring",
-    nameAr: "خاتم فضة مطروق يدوياً بحجر الفيروز",
+    name: "925 Sterling Silver & Turquoise Hammered Bezel Ring",
+    nameAr: "خاتم فضة ٩٢٥ مطروق يدوياً بحجر الفيروز",
     description:
-      "Solid 925 sterling silver band with hand-hammered texture and a polished Mediterranean turquoise stone set in a classic raised bezel.",
+      "Authenticated 925 sterling silver band featuring hand-hammered texture and a polished Mediterranean turquoise stone in a raised bezel setting.\n• Material: Solid 925 Sterling Silver (stamped)\n• Stone: Natural Turquoise Cabochon (14 mm)\n• Finish: Satin brushed band with mirror-polished bezel",
     descriptionAr:
       "خاتم من الفضة الإسترلينية عيار ٩٢٥ بنقشة مطروقة يدوياً وحجر فيروز طبيعي.",
     priceUsd: "64.00",
@@ -189,25 +244,38 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "byblos.jewelry@souqartisan.lb",
     categorySlug: "jewelry",
-    name: "Mediterranean Pearl & Sapphire Cascade Earrings",
-    nameAr: "أقراط اللؤلؤ والياقوت الأزرق اليدوية",
+    name: "Freshwater Pearl & Blue Quartz Cascade Earrings",
+    nameAr: "أقراط اللؤلؤ الطبيعي والكوارتز الأزرق المتدلية",
     description:
-      "Delicate hand-wrapped freshwater pearls paired with faceted deep-blue quartz teardrops on gold-filled chains for effortless evening elegance.",
+      "Delicate hand-wrapped freshwater pearls paired with faceted deep-blue quartz teardrops suspended on fine gold-filled chains.\n• Drop Length: 5.5 cm (2.16 in)\n• Materials: 14K Gold-Filled wire, Freshwater Pearls, Faceted Hydro Quartz\n• Packaging: Presented in a velvet gift box",
     descriptionAr:
       "أقراط متدلية من اللؤلؤ الطبيعي والكريستال الأزرق مشغولة يدوياً بعناية فائقة.",
     priceUsd: "92.00",
     images: ["/images/products/jewelry-earrings.jpg"],
     isFeatured: false,
   },
+  {
+    sellerEmail: "byblos.jewelry@souqartisan.lb",
+    categorySlug: "jewelry",
+    name: "Artisan Silver Filigree & Opal Pendant Necklace",
+    nameAr: "قلادة فضة فيليغري يدوية مرصعة بالأوبال",
+    description:
+      "Intricate hand-pierced 925 sterling silver filigree pendant inlaid with iridescent fire opal on a heavy twisted rope chain.\n• Chain Length: 45 cm (18 in) twisted rope\n• Pendant Size: 2.8 cm × 2.0 cm\n• Craftsmanship: Hand-cut silver filigree, oxidized antique recess",
+    descriptionAr:
+      "قلادة من الفضة الإسترلينية المشغولة يدوياً بفن الفيليغري ومرصعة بحجر الأوبال.",
+    priceUsd: "88.00",
+    images: ["/images/products/jewelry-pendant-silver.jpg"],
+    isFeatured: true,
+  },
 
-  // Pottery & Ceramics (3)
+  // Pottery & Ceramics (4)
   {
     sellerEmail: "rashaya.pottery@souqartisan.lb",
     categorySlug: "pottery",
-    name: "Hand-Painted Heritage Ceramic Bowl",
-    nameAr: "وعاء خزفي تراثي مرسوم يدوياً",
+    name: "Hand-Painted Heritage Glazed Ceramic Serving Bowl",
+    nameAr: "وعاء تقديم خزفي تراثي مرسوم يدوياً",
     description:
-      "Wheel-thrown stoneware serving bowl hand-painted in warm ochre, cobalt, and emerald mineral glazes inspired by Levantine storytelling pottery.",
+      "Wheel-thrown stoneware serving bowl hand-painted in warm ochre, cobalt, and emerald mineral glazes inspired by Levantine storytelling pottery.\n• Dimensions: 23 cm diameter × 9 cm height (9 in × 3.5 in)\n• Material: High-fired Lead-Free Stoneware\n• Care: Food-safe glaze; hand-wash recommended",
     descriptionAr:
       "وعاء تقديم من الفخار المشغول على الدولاب والمرسوم يدوياً بألوان معدنية دافئة.",
     priceUsd: "48.00",
@@ -217,10 +285,10 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "rashaya.pottery@souqartisan.lb",
     categorySlug: "pottery",
-    name: "Incised Terracotta Mountain Amphora",
+    name: "Incised Terracotta Mountain Amphora Vessel",
     nameAr: "جرة فخارية تقليدية من طين راشيا",
     description:
-      "Authentic hand-coiled terracotta vessel featuring hand-carved geometric diamond bands, kiln-fired for natural earthy texture.",
+      "Authentic hand-coiled terracotta vessel featuring hand-carved geometric diamond bands, kiln-fired for natural earthy texture.\n• Dimensions: 24 cm height × 19 cm diameter\n• Material: Natural Bekaa Red Terracotta Clay\n• Use: Ideal for dried olive branches or rustic shelf display",
     descriptionAr:
       "جرة طينية مصنوعة يدوياً بزخارف هندسية محفورة ومشوية في أفران راشيا التقليدية.",
     priceUsd: "68.00",
@@ -228,12 +296,25 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
     isFeatured: false,
   },
   {
-    sellerEmail: "rashaya.pottery@souqartisan.lb",
+    sellerEmail: "zahle.ceramics@souqartisan.lb",
     categorySlug: "pottery",
-    name: "Glazed Relief Decorative Ceramic Jar",
+    name: "Handcrafted Starburst Ceramic Mug Set (Set of 4)",
+    nameAr: "طقم أكواب خزفية يدوية بنقشة النجمة (٤ قطع)",
+    description:
+      "Set of 4 wheel-thrown stoneware coffee mugs finished in vibrant crimson gloss glaze with hand-carved ivory starburst motifs.\n• Capacity: 300 ml (10 oz) per mug\n• Dimensions: 9 cm height × 8.5 cm rim\n• Care: Microwave and top-rack dishwasher safe",
+    descriptionAr:
+      "طقم من ٤ أكواب خزفية مصنوعة يدوياً بتزجيج أحمر لامع وزخارف نجمية محفورة.",
+    priceUsd: "72.00",
+    images: ["/images/products/pottery-mug.jpg"],
+    isFeatured: false,
+  },
+  {
+    sellerEmail: "zahle.ceramics@souqartisan.lb",
+    categorySlug: "pottery",
+    name: "Glazed Relief Decorative Ceramic Amphora Jar",
     nameAr: "مزهرية خزفية مزججة بنقوش بارزة",
     description:
-      "Collector-grade ceramic vessel finished with layered mineral glazes and delicate raised relief motifs for entryway or dining display.",
+      "Collector-grade ceramic vessel finished with layered mineral glazes and delicate raised relief motifs for entryway or dining centerpiece display.\n• Dimensions: 34 cm height × 22 cm diameter\n• Material: Kiln-fired Stoneware with Mineral Glaze\n• Finish: Hand-burnished satin heritage patina",
     descriptionAr:
       "تحفة خزفية فاخرة مزينة بنقوش بارزة وتزجيج متعدد الطبقات لديكور المنزل.",
     priceUsd: "115.00",
@@ -241,14 +322,14 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
     isFeatured: false,
   },
 
-  // Textiles & Weaving (2)
+  // Textiles & Weaving (4)
   {
     sellerEmail: "chouf.textiles@souqartisan.lb",
     categorySlug: "textiles",
-    name: "Chouf Hand-Loomed Striped Woven Tapestry",
+    name: "Chouf Hand-Loomed Striped Woven Tapestry Runner",
     nameAr: "نسيج شوف اليدوي المخطط بالألوان التراثية",
     description:
-      "Tightly woven on a traditional wooden treadle loom using organic cotton and wool yarns accented with fine floral motif bands.",
+      "Tightly woven on a traditional wooden treadle loom using 100% organic cotton and wool yarns accented with fine floral motif bands.\n• Dimensions: 35 cm × 190 cm (14 in × 75 in)\n• Material: 100% Natural Organic Cotton & Wool\n• Care: Spot-clean or gentle cold hand-wash; line dry",
     descriptionAr:
       "منسوج يدوياً على النول الخشبي التقليدي من القطن والصوف الطبيعي بزخارف نباتية دقيقة.",
     priceUsd: "85.00",
@@ -258,14 +339,40 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "chouf.textiles@souqartisan.lb",
     categorySlug: "textiles",
-    name: "Crimson & Gold Botanical Embroidered Runner",
+    name: "Crimson & Gold Botanical Embroidered Table Runner",
     nameAr: "مفرش طاولة مطرز يدوياً بخيوط الحرير والذهب",
     description:
-      "Rich crimson woven textile embellished with traditional couched silk and metallic-gold vine embroidery by Chouf needlework artisans.",
+      "Rich crimson woven textile embellished with traditional couched silk and metallic-gold vine embroidery by Chouf needlework artisans.\n• Dimensions: 36 cm × 180 cm (14 in × 71 in)\n• Material: Woven Linen-Cotton blend with Silk Embroidery\n• Care: Dry clean or gentle cold hand-wash",
     descriptionAr:
       "مفرش طاولة فاخر باللون القرمزي مطرز يدوياً بزخارف أوراق العنب والخيوط الذهبية.",
     priceUsd: "74.00",
     images: ["/images/products/textiles-embroidery.jpg"],
+    isFeatured: false,
+  },
+  {
+    sellerEmail: "chouf.textiles@souqartisan.lb",
+    categorySlug: "textiles",
+    name: "Handwoven Heritage Kilim Lumbar Cushion Trio",
+    nameAr: "طقم وسائد كليم منسوجة يدوياً (٣ قطع)",
+    description:
+      "Hand-loomed wool and cotton kilim pillow covers featuring traditional Levantine geometric stripes and natural undyed ivory wool.\n• Dimensions: 30 cm × 50 cm (12 in × 20 in) lumbar\n• Material: Handwoven Wool & Heavy Cotton Canvas backing\n• Closure: Concealed brass zipper",
+    descriptionAr:
+      "أغطية وسائد كليم منسوجة يدوياً من الصوف والقطن الطبيعي بأنماط هندسية تراثية.",
+    priceUsd: "96.00",
+    images: ["/images/products/textiles-cushion.jpg"],
+    isFeatured: false,
+  },
+  {
+    sellerEmail: "chouf.textiles@souqartisan.lb",
+    categorySlug: "textiles",
+    name: "Artisan Hand-Loomed Magenta & Ivory Silk Shawl",
+    nameAr: "شال حريري منسوج يدوياً باللون الأرجواني والعاجي",
+    description:
+      "Lightweight hand-loomed mulberry silk and fine cotton wrap decorated with traditional diamond medallions and hand-knotted fringe.\n• Dimensions: 65 cm × 205 cm (25 in × 80 in)\n• Material: 60% Hand-spun Silk, 40% Combed Cotton\n• Weight: 210 g — breathable year-round drape",
+    descriptionAr:
+      "شال خفيف منسوج يدوياً من الحرير والقطن الفاخر بزخارف هندسية تقليدية.",
+    priceUsd: "62.00",
+    images: ["/images/products/textiles-scarf.jpg"],
     isFeatured: false,
   },
 
@@ -273,10 +380,10 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "sidon.decor@souqartisan.lb",
     categorySlug: "home-decor",
-    name: "Sidon Pierced Brass Geometric Lantern",
+    name: "Sidon Hand-Pierced Brass Hanging Geometric Lantern",
     nameAr: "فانوس صيدا النحاسي المخرم يدوياً",
     description:
-      "Hand-pierced solid brass hanging lantern that casts intricate starlight shadow patterns across walls and patios when illuminated.",
+      "Hand-pierced solid brass hanging lantern that projects intricate starlight shadow patterns across walls, patios, and living rooms.\n• Dimensions: 32 cm height × 18 cm diameter (12.6 in × 7 in)\n• Material: Solid Hand-Perforated Brass with Antique Patina\n• Compatibility: Includes hanging chain; fits E14 LED bulb or tealight",
     descriptionAr:
       "فانوس نحاسي مخرم يدوياً في أسواق صيدا القديمة ينشر أنماطاً ضوئية ساحرة في المساء.",
     priceUsd: "110.00",
@@ -286,23 +393,23 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "sidon.decor@souqartisan.lb",
     categorySlug: "home-decor",
-    name: "Hand-Hammered Lebanese Copper Rakweh",
-    nameAr: "ركوة قهوة نحاسية مطروقة يدوياً",
+    name: "Hand-Hammered Solid Copper Lebanese Rakweh (Cezve)",
+    nameAr: "ركوة قهوة نحاسية مطروقة يدوياً (٤-٥ فناجين)",
     description:
-      "Artisan-forged heavy-gauge hammered copper coffee pot (rakweh) lined with food-safe pure tin and fitted with a pierced brass handle.",
+      "Artisan-forged heavy-gauge hammered solid copper coffee pot lined with food-safe pure tin (kalai) and fitted with a pierced brass handle.\n• Capacity: 350 ml / 12 oz (serves 4–5 Arabic coffee cups)\n• Material: 1.5 mm Solid Hammered Copper, Pure Tin Lining, Cast Brass Handle\n• Compatibility: Gas, electric, and ceramic stovetops; hand-wash only",
     descriptionAr:
       "ركوة قهوة عربية تقليدية من النحاس المطروق يدوياً ومطلية بالقصدير الصحي مع مقبض مزخرف.",
-    priceUsd: "42.00",
+    priceUsd: "44.00",
     images: ["/images/products/homedecor-copper.jpg"],
     isFeatured: true,
   },
   {
     sellerEmail: "sidon.decor@souqartisan.lb",
     categorySlug: "home-decor",
-    name: "Walnut Marquetry Keepsake Jewelry Box",
+    name: "Walnut & Marquetry Keepsake Jewelry Box",
     nameAr: "صندوق مجوهرات خشبي مطعم بالزخارف الهندسية",
     description:
-      "Handcrafted walnut and fruitwood keepsake box featuring fine geometric diamond marquetry and a velvet-lined interior.",
+      "Handcrafted solid walnut and fruitwood keepsake box featuring fine geometric diamond marquetry and a soft velvet-lined interior.\n• Dimensions: 22 cm × 14 cm × 8 cm (8.7 in × 5.5 in × 3.1 in)\n• Material: Seasoned Walnut & Natural Wood Marquetry\n• Finish: Hand-rubbed natural beeswax polish",
     descriptionAr:
       "صندوق خشبي فاخر مصنوع يدوياً من خشب الجوز ومطعم بأنماط هندسية لحفظ المجوهرات.",
     priceUsd: "65.00",
@@ -310,14 +417,14 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
     isFeatured: false,
   },
 
-  // Art & Paintings (2)
+  // Art & Paintings (4)
   {
     sellerEmail: "beirut.art@souqartisan.lb",
     categorySlug: "art",
     name: "Pilgrimage to the Cedars — Archival Canvas Edition",
     nameAr: "لوحة أرز لبنان التراثية — طبعة فنية مؤطرة",
     description:
-      "Museum-grade giclée canvas print celebrating the iconic ancient Cedars of Lebanon against snow-dusted mountain ridges, hand-varnished in Beirut.",
+      "Museum-grade giclée archival canvas edition celebrating the ancient Cedars of Lebanon against snow-dusted peaks, hand-varnished in Beirut.\n• Dimensions: 60 cm × 60 cm (24 in × 24 in)\n• Medium: Archival Pigment Ink on 400 gsm Cotton Canvas\n• Finish: UV-protective satin varnish, gallery-wrapped cedar stretcher",
     descriptionAr:
       "لوحة فنية عالية الجودة تجسد أرز لبنان الشامخ في أعالي الجبال، مجهزة ومطلية يدوياً في بيروت.",
     priceUsd: "145.00",
@@ -327,25 +434,51 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "beirut.art@souqartisan.lb",
     categorySlug: "art",
-    name: "Historic View of Beirut & Mount Lebanon Print",
-    nameAr: "لوحة بانوراما بيروت القديمة وجبل لبنان",
+    name: "Historic View of Beirut & Mount Sannine Fine Print",
+    nameAr: "لوحة بانوراما بيروت القديمة وجبل صنين",
     description:
-      "Fine-art archival reproduction of classic 19th-century Beirut coastal vistas with snow-capped Mount Sannine on textured cotton rag paper.",
+      "Archival museum reproduction of classic 19th-century Beirut coastal vistas with snow-capped Mount Lebanon on textured cotton rag paper.\n• Dimensions: 50 cm × 70 cm (19.7 in × 27.5 in)\n• Paper: 310 gsm Hahnemühle Acid-Free Cotton Rag\n• Packaging: Shipped flat in reinforced archival portfolio",
     descriptionAr:
       "طبعة فنية فاخرة على ورق القطن الفاخر لمنظر تاريخي يجمع بين ساحل بيروت وقمم جبل لبنان.",
     priceUsd: "120.00",
     images: ["/images/products/art-beirut.jpg"],
     isFeatured: false,
   },
-
-  // Leather Goods (2)
   {
-    sellerEmail: "tripoli.craft@souqartisan.lb",
+    sellerEmail: "baalbek.calligraphy@souqartisan.lb",
+    categorySlug: "art",
+    name: "Gold Leaf & Cobalt Thuluth Arabic Calligraphy Panel",
+    nameAr: "لوحة خط ثلث عربي مذهبة بالذهب الخالص",
+    description:
+      "Hand-lettered classical Thuluth calligraphy panel rendered in shimmering gold ink on deep lapis-cobalt ground with an illuminated crimson border.\n• Dimensions: 45 cm × 70 cm (18 in × 27.5 in)\n• Medium: Natural Mineral Pigments & 24K Shell Gold on Prepared Paper\n• Origin: Handcrafted in Baalbek studio",
+    descriptionAr:
+      "لوحة خط عربي أصيل بخط الثلث مرسومة يدوياً بالحبر الذهبي على خلفية زرقاء وإطار مزخرف.",
+    priceUsd: "175.00",
+    images: ["/images/products/art-calligraphy.jpg"],
+    isFeatured: false,
+  },
+  {
+    sellerEmail: "baalbek.calligraphy@souqartisan.lb",
+    categorySlug: "art",
+    name: "Byblos Heritage Geometric Stone Mosaic Wall Art",
+    nameAr: "لوحة فسيفساء حجرية تراثية مستوحاة من جبيل",
+    description:
+      "Hand-cut natural limestone and marble tesserae mosaic inspired by ancient Phoenician-Roman coastal floors of Byblos.\n• Dimensions: 40 cm × 40 cm (16 in × 16 in)\n• Material: Natural Lebanese Limestone, Terracotta & Marble Tesserae\n• Mounting: Ready-to-hang reinforced aluminum backing",
+    descriptionAr:
+      "لوحة فسيفساء مصنوعة يدوياً من الحجر اللبناني والرخام الطبيعي مستوحاة من تراث جبيل.",
+    priceUsd: "190.00",
+    images: ["/images/products/art-mosaic.jpg"],
+    isFeatured: false,
+  },
+
+  // Leather Goods (4)
+  {
+    sellerEmail: "hamra.leather@souqartisan.lb",
     categorySlug: "leather",
-    name: "Crimson Saddle-Stitched Leather Satchel",
+    name: "Full-Grain Saddle-Stitched Leather Messenger Satchel",
     nameAr: "حقيبة كتف جلدية فاخرة محاكة يدوياً",
     description:
-      "Full-grain vegetable-tanned leather crossbody satchel crafted in Tripoli with solid metal buckles, reinforced gussets, and hand-burnished edges.",
+      "100% full-grain vegetable-tanned cowhide messenger satchel crafted with solid metal buckles, waxed thread stitching, and padded laptop sleeve.\n• Dimensions: 38 cm × 28 cm × 10 cm (15 in × 11 in × 4 in) — fits 15\" laptop\n• Material: Full-Grain Vegetable-Tanned Cowhide\n• Features: Adjustable crossbody strap, interior zip pocket & twin front buckles",
     descriptionAr:
       "حقيبة يد وكتف من الجلد الطبيعي المدبوغ نباتياً والمخاط يدوياً بإبزيم معدني متين.",
     priceUsd: "165.00",
@@ -353,14 +486,40 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
     isFeatured: true,
   },
   {
+    sellerEmail: "hamra.leather@souqartisan.lb",
+    categorySlug: "leather",
+    name: "Structured Natural Tan Full-Grain Leather Tote Bag",
+    nameAr: "حقيبة يد جلدية طبيعية بلون الكاميل",
+    description:
+      "Everyday architectural tote cut from thick, unlined full-grain saddle leather with riveted shoulder straps that develop a rich honey patina over time.\n• Dimensions: 36 cm × 33 cm × 13 cm (14 in × 13 in × 5 in)\n• Material: 2.2 mm Full-Grain Vegetable-Tanned Leather\n• Hardware: Solid antique rivets & reinforced base seams",
+    descriptionAr:
+      "حقيبة يومية أنيقة مقصوصة من الجلد الطبيعي الكامل مع مقابض مثبتة بمسامير معدنية متينة.",
+    priceUsd: "148.00",
+    images: ["/images/products/leather-tote.jpg"],
+    isFeatured: false,
+  },
+  {
+    sellerEmail: "hamra.leather@souqartisan.lb",
+    categorySlug: "leather",
+    name: "Hand-Stitched Textured Leather Bifold Wallet",
+    nameAr: "محفظة جلدية رجالية محاكة يدوياً",
+    description:
+      "Slim saddle-stitched bifold wallet crafted from textured full-grain leather with 6 card slots and a full-length bill compartment.\n• Dimensions: 11.5 cm × 9 cm (folded)\n• Material: Textured Full-Grain Cowhide & Waxed Linen Thread\n• Craftsmanship: Hand-burnished beveled edges",
+    descriptionAr:
+      "محفظة نقود كلاسيكية من الجلد الطبيعي المحاك يدوياً بخيوط الكتان المشمعة.",
+    priceUsd: "52.00",
+    images: ["/images/products/leather-wallet.jpg"],
+    isFeatured: false,
+  },
+  {
     sellerEmail: "tripoli.craft@souqartisan.lb",
     categorySlug: "leather",
-    name: "Hand-Bound Pebbled Leather Travel Journal",
+    name: "Hand-Bound Pebbled Leather Travel Journal (A5)",
     nameAr: "دفتر مذكرات مغلف بالجلد الطبيعي",
     description:
-      "Compact pocket-sized travel notebook wrapped in supple stitched cognac leather with thick fountain-pen-friendly cream cotton pages.",
+      "Compact travel notebook wrapped in supple stitched cognac leather with 200 pages of fountain-pen-friendly acid-free cream cotton paper.\n• Size: A5 (14.8 cm × 21 cm / 5.8 in × 8.3 in)\n• Paper: 200 pages, 120 gsm Acid-Free Archival Cream Paper\n• Binding: Hand-sewn spine with durable pebbled leather cover",
     descriptionAr:
-      "دفتر ملاحظات عملي مغلف بالجلد الطبيعي المحاك يدوياً مع أوراق قطنية فاخرة.",
+      "دفتر ملاحظات عملي مغلف بالجلد الطبيعي المحاك يدوياً مع ٢٠٠ صفحة من الورق القطني الفاخر.",
     priceUsd: "36.00",
     images: ["/images/products/leather-journal.jpg"],
     isFeatured: false,
@@ -370,10 +529,10 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "tripoli.craft@souqartisan.lb",
     categorySlug: "woodwork",
-    name: "Carved Lebanese Olive Wood Salad Bowl",
+    name: "Carved Lebanese Olive Wood Salad & Serving Bowl",
     nameAr: "وعاء سلطة منحوت من خشب الزيتون اللبناني",
     description:
-      "Turned from sustainably pruned northern Lebanese olive wood, revealing dramatic natural grain patterns and finished with food-safe beeswax.",
+      "Hand-turned from sustainably pruned northern Lebanese olive wood, revealing dramatic golden-brown natural grain and finished with food-safe beeswax.\n• Dimensions: 28 cm diameter × 10 cm height (11 in × 4 in)\n• Material: 100% Solid Lebanese Olive Wood (Olea europaea)\n• Care: Hand-wash with warm water; condition occasionally with olive oil",
     descriptionAr:
       "وعاء تقديم منحوت من خشب الزيتون اللبناني الطبيعي ومعالج بشمع العسل النقي.",
     priceUsd: "54.00",
@@ -383,10 +542,10 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "tripoli.craft@souqartisan.lb",
     categorySlug: "woodwork",
-    name: "Hand-Turned Olive Wood Mortar & Pestle",
+    name: "Hand-Turned Olive Wood Mortar & Pestle Set",
     nameAr: "هاون ومدقة يدوية من خشب الزيتون",
     description:
-      "Heavy, solid-carved wooden mortar and pestle ideal for crushing garlic, pine nuts, and traditional Lebanese spices without absorbing odors.",
+      "Heavy, solid-carved wooden mortar and pestle ideal for crushing garlic, pine nuts, and traditional Lebanese spices without absorbing odors.\n• Mortar: 13 cm diameter × 9 cm height (5.1 in × 3.5 in)\n• Pestle: 15 cm length (5.9 in)\n• Material: Dense Aged Olive Wood with natural mineral oil finish",
     descriptionAr:
       "هاون تقليدي متين منحوت من قطعة واحدة من الخشب الصلب لطحن الثوم والتوابل.",
     priceUsd: "38.00",
@@ -398,15 +557,15 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
   {
     sellerEmail: "sarafand.glass@souqartisan.lb",
     categorySlug: "glass-art",
-    name: "Sarafand Handblown Mosaic Chandelier Lamp",
+    name: "Sarafand Handblown 3-Globe Mosaic Chandelier Lamp",
     nameAr: "ثريا فسيفساء زجاجية يدوية من الصرفند",
     description:
-      "Three-tier artisan chandelier featuring hundreds of hand-cut colored glass tesserae set onto blown-glass globes with antique bronze fittings.",
+      "Three-tier artisan chandelier featuring hundreds of hand-cut colored glass tesserae set onto mouth-blown glass globes with antique bronze fittings.\n• Dimensions: 68 cm drop × 28 cm spread (27 in × 11 in)\n• Bulb Type: 3 × E12 / E14 Candelabra LED (max 25W each)\n• Craftsmanship: Individually hand-mosaic globes from Sarafand",
     descriptionAr:
       "ثريا ثلاثية من الفسيفساء الزجاجية الملونة المجمعة يدوياً بألوان دافئة وإطار برونزي.",
     priceUsd: "135.00",
     images: ["/images/products/glass-lantern.jpg"],
-    isFeatured: true,
+    isFeatured: false,
   },
   {
     sellerEmail: "sarafand.glass@souqartisan.lb",
@@ -414,7 +573,7 @@ const DEMO_PRODUCTS: DemoProductSpec[] = [
     name: "Amber Free-Blown Phoenician Glass Vessel",
     nameAr: "آنية زجاجية فينيقية منفوخة يدوياً",
     description:
-      "Individually mouth-blown in Sarafand using recycled glass heated in a wood-fired furnace, showcasing natural air-bubble textures and amber glow.",
+      "Individually mouth-blown in Sarafand using recycled glass heated in a wood-fired furnace, showcasing organic seed-bubble textures and warm amber glow.\n• Dimensions: 22 cm height × 16 cm diameter; 950 ml capacity\n• Material: 100% Recycled Mouth-Blown Artisan Glass\n• Care: Hand-wash gently with warm soapy water",
     descriptionAr:
       "قطعة فنية منفوخة بالفم على الطريقة الفينيقية التقليدية في مشاغل الصرفند.",
     priceUsd: "58.00",
@@ -517,7 +676,7 @@ export async function seedDemoData() {
     await storage.assignRoleToUser(existingAdmin.id, "buyer");
   }
 
-  // Ensure a demo buyer & demo admin fallback if needed
+  // Ensure demo buyer & fallback admin accounts exist
   const demoBuyer = await ensureUser({
     email: "buyer@souqartisan.lb",
     firstName: "Zeina",
@@ -612,10 +771,58 @@ export async function seedDemoData() {
     sellerByEmail.set(spec.email, existingSeller);
   }
 
-  console.log("4. Seeding handcrafted products...");
+  console.log("4. Seeding Amazon/Google-inspired artisan catalog...");
   const allCategories = await db.select().from(categories);
   const categoryBySlug = new Map(allCategories.map((c) => [c.slug, c]));
   const productByName = new Map<string, typeof products.$inferSelect>();
+
+  // Also migrate any renamed v1 demo products cleanly if present
+  const oldToNewName: Record<string, string> = {
+    "Byblos Gold-Plated Cabochon Drop Earrings": "Byblos 18K Gold-Plated Moonstone Drop Earrings",
+    "Hammered Silver & Turquoise Bezel Ring": "925 Sterling Silver & Turquoise Hammered Bezel Ring",
+    "Mediterranean Pearl & Sapphire Cascade Earrings": "Freshwater Pearl & Blue Quartz Cascade Earrings",
+    "Hand-Painted Heritage Ceramic Bowl": "Hand-Painted Heritage Glazed Ceramic Serving Bowl",
+    "Incised Terracotta Mountain Amphora": "Incised Terracotta Mountain Amphora Vessel",
+    "Glazed Relief Decorative Ceramic Jar": "Glazed Relief Decorative Ceramic Amphora Jar",
+    "Chouf Hand-Loomed Striped Woven Tapestry": "Chouf Hand-Loomed Striped Woven Tapestry Runner",
+    "Crimson & Gold Botanical Embroidered Runner": "Crimson & Gold Botanical Embroidered Table Runner",
+    "Sidon Pierced Brass Geometric Lantern": "Sidon Hand-Pierced Brass Hanging Geometric Lantern",
+    "Hand-Hammered Lebanese Copper Rakweh": "Hand-Hammered Solid Copper Lebanese Rakweh (Cezve)",
+    "Walnut Marquetry Keepsake Jewelry Box": "Walnut & Marquetry Keepsake Jewelry Box",
+    "Historic View of Beirut & Mount Lebanon Print": "Historic View of Beirut & Mount Sannine Fine Print",
+    "Crimson Saddle-Stitched Leather Satchel": "Full-Grain Saddle-Stitched Leather Messenger Satchel",
+    "Hand-Bound Pebbled Leather Travel Journal": "Hand-Bound Pebbled Leather Travel Journal (A5)",
+    "Carved Lebanese Olive Wood Salad Bowl": "Carved Lebanese Olive Wood Salad & Serving Bowl",
+    "Hand-Turned Olive Wood Mortar & Pestle": "Hand-Turned Olive Wood Mortar & Pestle Set",
+    "Sarafand Handblown Mosaic Chandelier Lamp": "Sarafand Handblown 3-Globe Mosaic Chandelier Lamp",
+  };
+  for (const [oldName, newName] of Object.entries(oldToNewName)) {
+    await db.update(products).set({ name: newName }).where(eq(products.name, oldName));
+  }
+
+  // Reassign or remove v1 products that moved to new workshops in v2
+  const tripoliSeller = sellerByEmail.get("tripoli.craft@souqartisan.lb");
+  if (tripoliSeller) {
+    const [oldSatchel] = await db
+      .select()
+      .from(products)
+      .where(and(eq(products.sellerId, tripoliSeller.id), eq(products.name, "Full-Grain Saddle-Stitched Leather Messenger Satchel")));
+    if (oldSatchel) {
+      await db.delete(orderItems).where(eq(orderItems.productId, oldSatchel.id));
+      await db.delete(products).where(eq(products.id, oldSatchel.id));
+    }
+  }
+  const rashayaSeller = sellerByEmail.get("rashaya.pottery@souqartisan.lb");
+  if (rashayaSeller) {
+    const [oldJar] = await db
+      .select()
+      .from(products)
+      .where(and(eq(products.sellerId, rashayaSeller.id), eq(products.name, "Glazed Relief Decorative Ceramic Amphora Jar")));
+    if (oldJar) {
+      await db.delete(orderItems).where(eq(orderItems.productId, oldJar.id));
+      await db.delete(products).where(eq(products.id, oldJar.id));
+    }
+  }
 
   for (const prodSpec of DEMO_PRODUCTS) {
     const seller = sellerByEmail.get(prodSpec.sellerEmail);
@@ -687,8 +894,8 @@ export async function seedDemoData() {
       deliveryNotes: "Call 15 minutes before arrival",
       status: "delivered",
       items: [
-        { productName: "Byblos Gold-Plated Cabochon Drop Earrings", quantity: 1 },
-        { productName: "Hammered Silver & Turquoise Bezel Ring", quantity: 1 },
+        { productName: "Byblos 18K Gold-Plated Moonstone Drop Earrings", quantity: 1 },
+        { productName: "925 Sterling Silver & Turquoise Hammered Bezel Ring", quantity: 1 },
       ],
     },
     {
@@ -701,8 +908,8 @@ export async function seedDemoData() {
       deliveryNotes: "Gift wrap requested",
       status: "delivered",
       items: [
-        { productName: "Sidon Pierced Brass Geometric Lantern", quantity: 1 },
-        { productName: "Hand-Hammered Lebanese Copper Rakweh", quantity: 2 },
+        { productName: "Sidon Hand-Pierced Brass Hanging Geometric Lantern", quantity: 1 },
+        { productName: "Hand-Hammered Solid Copper Lebanese Rakweh (Cezve)", quantity: 2 },
       ],
     },
     {
@@ -726,8 +933,8 @@ export async function seedDemoData() {
       deliveryNotes: "Leave with building concierge if unavailable",
       status: "shipped",
       items: [
-        { productName: "Crimson Saddle-Stitched Leather Satchel", quantity: 1 },
-        { productName: "Hand-Bound Pebbled Leather Travel Journal", quantity: 1 },
+        { productName: "Carved Lebanese Olive Wood Salad & Serving Bowl", quantity: 1 },
+        { productName: "Hand-Bound Pebbled Leather Travel Journal (A5)", quantity: 1 },
       ],
     },
     {
@@ -740,8 +947,8 @@ export async function seedDemoData() {
       deliveryNotes: "Fragile ceramic packaging",
       status: "confirmed",
       items: [
-        { productName: "Hand-Painted Heritage Ceramic Bowl", quantity: 2 },
-        { productName: "Incised Terracotta Mountain Amphora", quantity: 1 },
+        { productName: "Hand-Painted Heritage Glazed Ceramic Serving Bowl", quantity: 2 },
+        { productName: "Incised Terracotta Mountain Amphora Vessel", quantity: 1 },
       ],
     },
     {
@@ -753,7 +960,7 @@ export async function seedDemoData() {
       deliveryAddress: "Baabda, Presidential Palace Rd, Bldg 22",
       deliveryNotes: null,
       status: "pending",
-      items: [{ productName: "Sarafand Handblown Mosaic Chandelier Lamp", quantity: 1 }],
+      items: [{ productName: "Sarafand Handblown 3-Globe Mosaic Chandelier Lamp", quantity: 1 }],
     },
     {
       orderNumber: "SA-DEMO-1007",
@@ -765,8 +972,8 @@ export async function seedDemoData() {
       deliveryNotes: null,
       status: "pending",
       items: [
-        { productName: "Chouf Hand-Loomed Striped Woven Tapestry", quantity: 1 },
-        { productName: "Crimson & Gold Botanical Embroidered Runner", quantity: 1 },
+        { productName: "Chouf Hand-Loomed Striped Woven Tapestry Runner", quantity: 1 },
+        { productName: "Crimson & Gold Botanical Embroidered Table Runner", quantity: 1 },
       ],
     },
     {
@@ -778,7 +985,54 @@ export async function seedDemoData() {
       deliveryAddress: "Zahle, Boulevard Road, Bekaa",
       deliveryNotes: "Cancelled by buyer prior to dispatch",
       status: "cancelled",
-      items: [{ productName: "Mediterranean Pearl & Sapphire Cascade Earrings", quantity: 1 }],
+      items: [{ productName: "Freshwater Pearl & Blue Quartz Cascade Earrings", quantity: 1 }],
+    },
+    {
+      orderNumber: "SA-DEMO-1009",
+      sellerEmail: "hamra.leather@souqartisan.lb",
+      buyerName: "Karim Rizk",
+      buyerPhone: "+961 3 218 407",
+      buyerEmail: "karim.r@example.com",
+      deliveryAddress: "Gemmayzeh, Gouraud Street, Bldg 18, Beirut",
+      deliveryNotes: null,
+      status: "delivered",
+      items: [
+        { productName: "Full-Grain Saddle-Stitched Leather Messenger Satchel", quantity: 1 },
+        { productName: "Hand-Stitched Textured Leather Bifold Wallet", quantity: 1 },
+      ],
+    },
+    {
+      orderNumber: "SA-DEMO-1010",
+      sellerEmail: "zahle.ceramics@souqartisan.lb",
+      buyerName: "Lina Bassil",
+      buyerPhone: "+961 70 119 843",
+      buyerEmail: "lina.b@example.com",
+      deliveryAddress: "Broummana, Pine Ridge Apt 3, Metn",
+      deliveryNotes: null,
+      status: "delivered",
+      items: [{ productName: "Handcrafted Starburst Ceramic Mug Set (Set of 4)", quantity: 1 }],
+    },
+    {
+      orderNumber: "SA-DEMO-1011",
+      sellerEmail: "baalbek.calligraphy@souqartisan.lb",
+      buyerName: "Fadi Harb",
+      buyerPhone: "+961 3 604 921",
+      buyerEmail: "fadi.h@example.com",
+      deliveryAddress: "Hazmieh, Mar Takla, Bldg 7",
+      deliveryNotes: "Handle frame carefully",
+      status: "confirmed",
+      items: [{ productName: "Gold Leaf & Cobalt Thuluth Arabic Calligraphy Panel", quantity: 1 }],
+    },
+    {
+      orderNumber: "SA-DEMO-1012",
+      sellerEmail: "hamra.leather@souqartisan.lb",
+      buyerName: "Tala Chamoun",
+      buyerPhone: "+961 76 902 145",
+      buyerEmail: "tala.c@example.com",
+      deliveryAddress: "Clemenceau, Beirut",
+      deliveryNotes: null,
+      status: "pending",
+      items: [{ productName: "Structured Natural Tan Full-Grain Leather Tote Bag", quantity: 1 }],
     },
   ];
 
@@ -891,7 +1145,8 @@ if (
   process.argv[1]?.endsWith("seed-demo.ts") ||
   process.argv[1]?.endsWith("seed-demo.js")
 ) {
-  seedDemoData()
+  import("dotenv/config")
+    .then(() => seedDemoData())
     .then(() => process.exit(0))
     .catch((err) => {
       console.error("Demo seed failed:", err);

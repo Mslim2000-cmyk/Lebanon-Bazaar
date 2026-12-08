@@ -1,7 +1,7 @@
 import express, { type Request, type Response, type NextFunction } from "express";
-import { and, isNull, notLike } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { db } from "./db";
-import { products } from "@shared/schema";
+import { users, sellers } from "@shared/schema";
 import { registerRoutes } from "./routes";
 import { registerUploadRoutes } from "./services/file-storage";
 import { seedDatabase } from "./seed";
@@ -52,13 +52,21 @@ registerUploadRoutes(app);
 // Seed once per container lifetime — idempotent, safe on repeated cold starts
 async function bootstrapOnStart(): Promise<void> {
   await seedDatabase();
-  const existingProducts = await db
-    .select({ id: products.id })
-    .from(products)
-    .where(and(isNull(products.deletedAt), notLike(products.name, "test_audit_%")))
+  const [hasExpandedSeed] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.email, "baalbek.calligraphy@souqartisan.lb"))
     .limit(1);
-  if (existingProducts.length === 0) {
-    await seedDemoData();
+
+  if (!hasExpandedSeed) {
+    const approvedSellers = await db
+      .select({ id: sellers.id })
+      .from(sellers)
+      .where(and(eq(sellers.status, "approved"), isNull(sellers.deletedAt)))
+      .limit(10);
+    if (approvedSellers.length < 10) {
+      await seedDemoData();
+    }
   }
 }
 

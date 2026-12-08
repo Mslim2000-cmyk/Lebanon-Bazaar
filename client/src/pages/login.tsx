@@ -123,6 +123,53 @@ export default function Login() {
               </span>
             </Link>
           </p>
+
+          <div className="mt-6 rounded-lg border bg-muted/40 p-3 space-y-2">
+            <p className="text-xs font-medium text-muted-foreground text-center">
+              Quick Demo Fill (Password: DemoPass123!)
+            </p>
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="text-xs h-8"
+                onClick={() => {
+                  form.setValue("email", "byblos.jewelry@souqartisan.lb");
+                  form.setValue("password", "DemoPass123!");
+                }}
+                data-testid="button-fill-seller-byblos"
+              >
+                Seller: Byblos
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="text-xs h-8"
+                onClick={() => {
+                  form.setValue("email", "hamra.leather@souqartisan.lb");
+                  form.setValue("password", "DemoPass123!");
+                }}
+                data-testid="button-fill-seller-hamra"
+              >
+                Seller: Hamra
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="text-xs h-8"
+                onClick={() => {
+                  form.setValue("email", "buyer@souqartisan.lb");
+                  form.setValue("password", "DemoPass123!");
+                }}
+                data-testid="button-fill-buyer"
+              >
+                Buyer Demo
+              </Button>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>
